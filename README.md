@@ -127,6 +127,8 @@ flowchart LR
     D --> F["<b>ffmpeg</b><br>cut, subtitles, cover"]
     E --> F
     F --> G(["Your film"])
+    G ~~~ H[" "]
+    style H fill:none,stroke:none
 ```
 
 Every film is a small file that reads like a play. Claude writes it, and you can write it yourself:
@@ -169,7 +171,7 @@ ElevenLabs counts credits, about one for each spoken letter; a free account has 
 
 ## Documentation
 
-| | |
+| Guide | What is in it |
 |---|---|
 | [Characters](docs/characters.md) | all 38 with their pictures and names |
 | [Places](docs/places.md) | all 18 with their pictures and names |
