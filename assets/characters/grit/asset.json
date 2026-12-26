@@ -1,0 +1,56 @@
+{
+  "name": "grit",
+  "kind": "characters",
+  "collection": "CH_grit",
+  "file": "grit.blend",
+  "updated": "2026-12-24",
+  "figure": "thing",
+  "hand": 0.115,
+  "body": "biped",
+  "height": 1.117,
+  "unit": 0.44,
+  "top": 1.117,
+  "eyes": [
+    0.088,
+    -0.1581,
+    0.917
+  ],
+  "chin": 0.677,
+  "waist": 0.444,
+  "hip": 0.276,
+  "knee": 0.175,
+  "width": 0.379,
+  "leg": 0.212,
+  "foot_x": 0.061,
+  "rig": "grit_rig",
+  "brow_range": 0.033,
+  "brow_lift": 0.0079,
+  "dangly": [],
+  "mouth": [
+    0.0,
+    -0.225,
+    0.8
+  ],
+  "mouth_shapes": [
+    "open",
+    "wide_open",
+    "smile",
+    "frown",
+    "ooh",
+    "stretch",
+    "puff",
+    "press"
+  ],
+  "look": {},
+  "label": "Grit",
+  "bn": "গ্রিট",
+  "about": "a tireless little ant",
+  "voice": {
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "pitch": 2.0,
+    "note": "boy"
+  },
+  "tags": [
+    "bug"
+  ]
+}

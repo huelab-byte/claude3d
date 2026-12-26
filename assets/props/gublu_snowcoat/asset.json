@@ -1,0 +1,16 @@
+{
+  "name": "gublu_snowcoat",
+  "kind": "props",
+  "collection": "PR_gublu_snowcoat",
+  "file": "gublu_snowcoat.blend",
+  "updated": "2026-12-22",
+  "label": "বরফে ঢাকা গুবলু (Snow coat)",
+  "about": "Snow shell worn by Gublu after a blast; follows his rig.",
+  "fits": "gublu",
+  "tags": [
+    "snow",
+    "costume",
+    "gag"
+  ],
+  "bn": "হাঁচির ঝড়ের পর গুবলুর গায়ে জমা বরফ; ওর সঙ্গে সঙ্গে নড়ে।"
+}

@@ -1,0 +1,22 @@
+{
+  "name": "frost_valley",
+  "kind": "sets",
+  "collection": "SE_frost_valley",
+  "file": "frost_valley.blend",
+  "updated": "2026-12-22",
+  "label": "বরফের উপত্যকা (Frost Valley)",
+  "about": "Glacier clearing at golden hour with pines, ice shards and falling snow.",
+  "world": "WO_frost_valley",
+  "ground": "frost_valley_ground",
+  "sun": "frost_valley_sun",
+  "sun_angles": [
+    15.0,
+    24.0
+  ],
+  "tags": [
+    "snow",
+    "outdoor",
+    "golden hour"
+  ],
+  "bn": "বরফের উপত্যকা: সূর্যাস্তের আলো, পাইন গাছ, বরফের ফলা আর ঝিরঝিরে তুষার।"
+}

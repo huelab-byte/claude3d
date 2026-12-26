@@ -1,0 +1,59 @@
+{
+  "name": "moss",
+  "kind": "characters",
+  "collection": "CH_moss",
+  "file": "moss.blend",
+  "updated": "2026-12-24",
+  "figure": "animal",
+  "hand": 0.107,
+  "body": "biped",
+  "height": 1.0,
+  "unit": 0.4545,
+  "top": 1.048,
+  "eyes": [
+    0.0845,
+    -0.146,
+    0.7705
+  ],
+  "chin": 0.545,
+  "waist": 0.291,
+  "hip": 0.173,
+  "knee": 0.109,
+  "width": 0.455,
+  "leg": 0.118,
+  "foot_x": 0.1,
+  "rig": "moss_rig",
+  "brow_range": 0.0341,
+  "brow_lift": 0.0082,
+  "dangly": [],
+  "mouth": [
+    0.0,
+    -0.197,
+    0.654
+  ],
+  "mouth_shapes": [
+    "open",
+    "wide_open",
+    "smile",
+    "frown",
+    "ooh",
+    "stretch",
+    "puff",
+    "press"
+  ],
+  "look": {},
+  "relax": 0.42,
+  "lids": 0.74,
+  "label": "Moss",
+  "bn": "মস",
+  "about": "a sloth who talks faster than he moves",
+  "voice": {
+    "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+    "pitch": 4.0,
+    "note": "naughty_animal"
+  },
+  "tags": [
+    "animal",
+    "forest"
+  ]
+}

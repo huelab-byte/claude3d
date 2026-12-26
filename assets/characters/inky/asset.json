@@ -1,0 +1,94 @@
+{
+  "name": "inky",
+  "kind": "characters",
+  "collection": "CH_inky",
+  "file": "inky.blend",
+  "updated": "2026-12-24",
+  "figure": "thing",
+  "hand": 0.12,
+  "gait": "float",
+  "body": "biped",
+  "height": 1.021,
+  "unit": 0.56,
+  "top": 1.021,
+  "eyes": [
+    0.112,
+    -0.1572,
+    0.8257
+  ],
+  "chin": 0.461,
+  "waist": 0.526,
+  "hip": 0.403,
+  "knee": 0.239,
+  "width": 0.712,
+  "leg": 0.328,
+  "foot_x": 0.088,
+  "rig": "inky_rig",
+  "brow_range": 0.042,
+  "brow_lift": 0.0101,
+  "dangly": [
+    [
+      "t0a",
+      "t0b",
+      "t0c"
+    ],
+    [
+      "t1a",
+      "t1b",
+      "t1c"
+    ],
+    [
+      "t2a",
+      "t2b",
+      "t2c"
+    ],
+    [
+      "t3a",
+      "t3b",
+      "t3c"
+    ],
+    [
+      "t4a",
+      "t4b",
+      "t4c"
+    ],
+    [
+      "t5a",
+      "t5b",
+      "t5c"
+    ],
+    [
+      "t6a",
+      "t6b",
+      "t6c"
+    ]
+  ],
+  "mouth": [
+    0.0,
+    -0.27,
+    0.666
+  ],
+  "mouth_shapes": [
+    "open",
+    "wide_open",
+    "smile",
+    "frown",
+    "ooh",
+    "stretch",
+    "puff",
+    "press"
+  ],
+  "look": {},
+  "label": "Inky",
+  "bn": "ইংকি",
+  "about": "a floating pink squid",
+  "voice": {
+    "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+    "pitch": 3.0,
+    "note": "girl"
+  },
+  "tags": [
+    "alien",
+    "space"
+  ]
+}

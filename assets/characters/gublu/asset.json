@@ -1,0 +1,47 @@
+{
+  "name": "gublu",
+  "kind": "characters",
+  "collection": "CH_gublu",
+  "file": "gublu.blend",
+  "updated": "2026-12-22",
+  "label": "গুবলু (Gublu)",
+  "about": "Chubby, curious little snow-critter; brave until something breathes on him.",
+  "height": 1.0,
+  "tags": [
+    "hero",
+    "furry",
+    "comedy"
+  ],
+  "rig": "gublu_rig",
+  "mouth_shapes": [
+    "open",
+    "wide_open",
+    "smile",
+    "frown",
+    "ooh",
+    "stretch",
+    "puff",
+    "press"
+  ],
+  "voice": {
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "pitch": 5.0,
+    "note": "Jessica, pitched up"
+  },
+  "bn": "গোলগাল, কৌতূহলী ছোট্ট নায়ক; কেউ ঘাড়ে নিঃশ্বাস না ফেলা পর্যন্ত খুব সাহসী।",
+  "unit": 0.46,
+  "top": 1.0,
+  "eyes": [
+    0.112,
+    -0.176,
+    0.735
+  ],
+  "chin": 0.474,
+  "waist": 0.36,
+  "width": 0.62,
+  "mouth": [
+    0.0,
+    -0.26,
+    0.548
+  ]
+}

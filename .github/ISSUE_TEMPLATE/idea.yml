@@ -1,0 +1,16 @@
+name: An idea
+description: A new character, place, prop, action, or a better way to do something
+labels: [enhancement]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: What would you like to tell or do?
+      description: Describe the film or the scene. That helps more than the name of a feature.
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: How do you do it today?
+      description: Leave it empty if there is no way yet.

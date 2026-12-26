@@ -1,0 +1,64 @@
+{
+  "name": "noodle",
+  "kind": "characters",
+  "collection": "CH_noodle",
+  "file": "noodle.blend",
+  "updated": "2026-12-24",
+  "figure": "thing",
+  "hand": 0.098,
+  "lids": 0.72,
+  "gait": "glide",
+  "chain": [
+    0.15,
+    0.325,
+    0.5,
+    0.675
+  ],
+  "body": "biped",
+  "height": 1.093,
+  "unit": 0.4,
+  "top": 1.093,
+  "eyes": [
+    0.13,
+    -0.0787,
+    0.9397
+  ],
+  "chin": 0.468,
+  "waist": 0.201,
+  "hip": -0.023,
+  "knee": 0.026,
+  "width": 0.294,
+  "leg": -0.098,
+  "foot_x": 0.087,
+  "rig": "noodle_rig",
+  "brow_range": 0.03,
+  "brow_lift": 0.0072,
+  "dangly": [],
+  "mouth": [
+    0.0,
+    -0.242,
+    0.532
+  ],
+  "mouth_shapes": [
+    "open",
+    "wide_open",
+    "smile",
+    "frown",
+    "ooh",
+    "stretch",
+    "puff",
+    "press"
+  ],
+  "look": {},
+  "label": "Noodle",
+  "bn": "নুডল",
+  "about": "a dreamy snail, never in a hurry",
+  "voice": {
+    "voice_id": "pqHfZKP75CvOlQylNhV4",
+    "pitch": 0.0,
+    "note": "old_man"
+  },
+  "tags": [
+    "bug"
+  ]
+}

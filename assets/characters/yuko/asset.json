@@ -1,0 +1,58 @@
+{
+  "name": "yuko",
+  "kind": "characters",
+  "collection": "CH_yuko",
+  "file": "yuko.blend",
+  "updated": "2026-12-24",
+  "figure": "animal",
+  "hand": 0.314,
+  "body": "biped",
+  "height": 1.55,
+  "unit": 0.6982,
+  "top": 1.706,
+  "eyes": [
+    0.1103,
+    -0.24,
+    1.2218
+  ],
+  "chin": 0.852,
+  "waist": 0.517,
+  "hip": 0.265,
+  "knee": 0.168,
+  "width": 0.964,
+  "leg": 0.171,
+  "foot_x": 0.192,
+  "rig": "yuko_rig",
+  "brow_range": 0.0524,
+  "brow_lift": 0.0126,
+  "dangly": [],
+  "mouth": [
+    0.0,
+    -0.325,
+    1.018
+  ],
+  "mouth_shapes": [
+    "open",
+    "wide_open",
+    "smile",
+    "frown",
+    "ooh",
+    "stretch",
+    "puff",
+    "press"
+  ],
+  "look": {},
+  "relax": 0.58,
+  "label": "Yuko",
+  "bn": "ইউকো",
+  "about": "a big shy yeti",
+  "voice": {
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "pitch": -3.5,
+    "note": "giant"
+  },
+  "tags": [
+    "animal",
+    "snow"
+  ]
+}

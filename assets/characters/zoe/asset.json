@@ -1,0 +1,60 @@
+{
+  "name": "zoe",
+  "kind": "characters",
+  "collection": "CH_zoe",
+  "file": "zoe.blend",
+  "updated": "2026-12-24",
+  "figure": "person",
+  "hand": 0.117,
+  "relax": 0.27,
+  "body": "biped",
+  "height": 1.15,
+  "unit": 0.3898,
+  "top": 1.15,
+  "eyes": [
+    0.0733,
+    -0.1063,
+    0.9375
+  ],
+  "chin": 0.76,
+  "waist": 0.556,
+  "hip": 0.433,
+  "knee": 0.254,
+  "width": 0.457,
+  "leg": 0.367,
+  "foot_x": 0.079,
+  "rig": "zoe_rig",
+  "brow_range": 0.0265,
+  "brow_lift": 0.0016,
+  "dangly": [],
+  "mouth": [
+    0.0,
+    -0.145,
+    0.843
+  ],
+  "mouth_shapes": [
+    "open",
+    "wide_open",
+    "smile",
+    "frown",
+    "ooh",
+    "stretch",
+    "puff",
+    "press"
+  ],
+  "look": {},
+  "lid_open": 54,
+  "lid_low": 26,
+  "brow_fit": true,
+  "label": "Zoe",
+  "bn": "জোয়ি",
+  "about": "a clever girl who builds gadgets",
+  "voice": {
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "pitch": 3.6,
+    "note": "girl2"
+  },
+  "tags": [
+    "hero"
+  ]
+}

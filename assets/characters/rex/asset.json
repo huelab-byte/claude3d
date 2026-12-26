@@ -1,0 +1,64 @@
+{
+  "name": "rex",
+  "kind": "characters",
+  "collection": "CH_rex",
+  "file": "rex.blend",
+  "updated": "2026-12-24",
+  "figure": "animal",
+  "hand": 0.1,
+  "body": "biped",
+  "height": 1.0,
+  "unit": 0.463,
+  "top": 1.04,
+  "eyes": [
+    0.0981,
+    -0.0985,
+    0.8171
+  ],
+  "chin": 0.537,
+  "waist": 0.324,
+  "hip": 0.204,
+  "knee": 0.127,
+  "width": 0.403,
+  "leg": 0.141,
+  "foot_x": 0.118,
+  "rig": "rex_rig",
+  "brow_range": 0.0347,
+  "brow_lift": 0.0083,
+  "dangly": [
+    [
+      "tail",
+      "tail2",
+      "tail3",
+      "tail4"
+    ]
+  ],
+  "mouth": [
+    0.0,
+    -0.32,
+    0.655
+  ],
+  "mouth_shapes": [
+    "open",
+    "wide_open",
+    "smile",
+    "frown",
+    "ooh",
+    "stretch",
+    "puff",
+    "press"
+  ],
+  "look": {},
+  "relax": 0.36,
+  "label": "Rex",
+  "bn": "রেক্স",
+  "about": "a young dinosaur who does not know how loud he is",
+  "voice": {
+    "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+    "pitch": 1.0,
+    "note": "boy2"
+  },
+  "tags": [
+    "animal"
+  ]
+}

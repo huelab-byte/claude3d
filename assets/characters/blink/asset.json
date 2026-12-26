@@ -1,0 +1,56 @@
+{
+  "name": "blink",
+  "kind": "characters",
+  "collection": "CH_blink",
+  "file": "blink.blend",
+  "updated": "2026-12-24",
+  "figure": "thing",
+  "hand": 0.17,
+  "body": "biped",
+  "height": 1.065,
+  "unit": 0.56,
+  "top": 1.065,
+  "eyes": [
+    0.0,
+    -0.1494,
+    0.7983
+  ],
+  "chin": 0.505,
+  "waist": 0.385,
+  "hip": 0.214,
+  "knee": 0.145,
+  "width": 0.773,
+  "leg": 0.113,
+  "foot_x": 0.093,
+  "rig": "blink_rig",
+  "brow_range": 0.042,
+  "brow_lift": 0.0101,
+  "dangly": [],
+  "mouth": [
+    0.0,
+    -0.238,
+    0.612
+  ],
+  "mouth_shapes": [
+    "open",
+    "wide_open",
+    "smile",
+    "frown",
+    "ooh",
+    "stretch",
+    "puff",
+    "press"
+  ],
+  "look": {},
+  "label": "Blink",
+  "bn": "ব্লিংক",
+  "about": "a friendly one-eyed alien, strong and clumsy",
+  "voice": {
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "pitch": -3.5,
+    "note": "giant"
+  },
+  "tags": [
+    "alien"
+  ]
+}

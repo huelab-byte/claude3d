@@ -1,0 +1,56 @@
+{
+  "name": "dotty",
+  "kind": "characters",
+  "collection": "CH_dotty",
+  "file": "dotty.blend",
+  "updated": "2026-12-24",
+  "figure": "thing",
+  "hand": 0.125,
+  "body": "biped",
+  "height": 1.038,
+  "unit": 0.46,
+  "top": 1.038,
+  "eyes": [
+    0.0943,
+    -0.1943,
+    0.8259
+  ],
+  "chin": 0.578,
+  "waist": 0.389,
+  "hip": 0.227,
+  "knee": 0.151,
+  "width": 0.58,
+  "leg": 0.152,
+  "foot_x": 0.078,
+  "rig": "dotty_rig",
+  "brow_range": 0.0345,
+  "brow_lift": 0.0083,
+  "dangly": [],
+  "mouth": [
+    0.0,
+    -0.253,
+    0.702
+  ],
+  "mouth_shapes": [
+    "open",
+    "wide_open",
+    "smile",
+    "frown",
+    "ooh",
+    "stretch",
+    "puff",
+    "press"
+  ],
+  "look": {},
+  "label": "Dotty",
+  "bn": "ডটি",
+  "about": "a ladybug with excellent manners and a short fuse",
+  "voice": {
+    "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+    "pitch": 3.0,
+    "note": "girl"
+  },
+  "tags": [
+    "bug"
+  ]
+}

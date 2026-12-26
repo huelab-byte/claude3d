@@ -1,0 +1,65 @@
+{
+  "name": "scorch",
+  "kind": "characters",
+  "collection": "CH_scorch",
+  "file": "scorch.blend",
+  "updated": "2026-12-24",
+  "figure": "animal",
+  "hand": 0.107,
+  "body": "biped",
+  "height": 1.0,
+  "unit": 0.4545,
+  "top": 1.07,
+  "eyes": [
+    0.0891,
+    -0.0923,
+    0.8068
+  ],
+  "chin": 0.545,
+  "waist": 0.318,
+  "hip": 0.198,
+  "knee": 0.125,
+  "width": 0.409,
+  "leg": 0.139,
+  "foot_x": 0.095,
+  "rig": "scorch_rig",
+  "brow_range": 0.0341,
+  "brow_lift": 0.0082,
+  "dangly": [
+    [
+      "tail",
+      "tail2",
+      "tail3",
+      "tail4"
+    ]
+  ],
+  "mouth": [
+    0.0,
+    -0.3,
+    0.67
+  ],
+  "mouth_shapes": [
+    "open",
+    "wide_open",
+    "smile",
+    "frown",
+    "ooh",
+    "stretch",
+    "puff",
+    "press"
+  ],
+  "look": {},
+  "relax": 0.36,
+  "label": "Scorch",
+  "bn": "স্করচ",
+  "about": "a small dragon, still learning to breathe fire",
+  "voice": {
+    "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+    "pitch": 4.0,
+    "note": "naughty_animal"
+  },
+  "tags": [
+    "animal",
+    "fantasy"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "name": "zorp",
+  "kind": "characters",
+  "collection": "CH_zorp",
+  "file": "zorp.blend",
+  "updated": "2026-12-24",
+  "figure": "thing",
+  "hand": 0.135,
+  "body": "biped",
+  "height": 1.308,
+  "unit": 0.6,
+  "top": 1.308,
+  "eyes": [
+    0.123,
+    -0.1667,
+    0.9939
+  ],
+  "chin": 0.708,
+  "waist": 0.496,
+  "hip": 0.293,
+  "knee": 0.184,
+  "width": 0.462,
+  "leg": 0.218,
+  "foot_x": 0.066,
+  "rig": "zorp_rig",
+  "brow_range": 0.045,
+  "brow_lift": 0.0108,
+  "dangly": [],
+  "mouth": [
+    0.0,
+    -0.242,
+    0.817
+  ],
+  "mouth_shapes": [
+    "open",
+    "wide_open",
+    "smile",
+    "frown",
+    "ooh",
+    "stretch",
+    "puff",
+    "press"
+  ],
+  "look": {},
+  "label": "Zorp",
+  "bn": "জর্প",
+  "about": "a small visitor from the stars in a neat blue suit",
+  "voice": {
+    "voice_id": "SAz9YHcvj6GT2YYXdXww",
+    "pitch": 1.0,
+    "note": "robot"
+  },
+  "tags": [
+    "alien",
+    "space"
+  ]
+}

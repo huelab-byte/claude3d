@@ -1,0 +1,66 @@
+{
+  "name": "foxy",
+  "kind": "characters",
+  "collection": "CH_foxy",
+  "file": "foxy.blend",
+  "updated": "2026-12-24",
+  "figure": "animal",
+  "hand": 0.11,
+  "wag": 24,
+  "body": "biped",
+  "height": 1.0,
+  "unit": 0.4673,
+  "top": 1.152,
+  "eyes": [
+    0.0916,
+    -0.1272,
+    0.7827
+  ],
+  "chin": 0.533,
+  "waist": 0.29,
+  "hip": 0.187,
+  "knee": 0.117,
+  "width": 0.383,
+  "leg": 0.129,
+  "foot_x": 0.086,
+  "rig": "foxy_rig",
+  "brow_range": 0.035,
+  "brow_lift": 0.0084,
+  "dangly": [
+    [
+      "tail",
+      "tail2",
+      "tail3",
+      "tail4"
+    ]
+  ],
+  "mouth": [
+    0.0,
+    -0.284,
+    0.646
+  ],
+  "mouth_shapes": [
+    "open",
+    "wide_open",
+    "smile",
+    "frown",
+    "ooh",
+    "stretch",
+    "puff",
+    "press"
+  ],
+  "look": {},
+  "relax": 0.52,
+  "label": "Foxy",
+  "bn": "ফক্সি",
+  "about": "a quick-witted fox",
+  "voice": {
+    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+    "pitch": 1.5,
+    "note": "teen_boy"
+  },
+  "tags": [
+    "animal",
+    "forest"
+  ]
+}

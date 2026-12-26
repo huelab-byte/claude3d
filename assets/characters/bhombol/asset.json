@@ -1,0 +1,48 @@
+{
+  "name": "bhombol",
+  "kind": "characters",
+  "collection": "CH_bhombol",
+  "file": "bhombol.blend",
+  "updated": "2026-12-22",
+  "label": "ভোম্বল (Bhombol)",
+  "about": "Gigantic, gentle woolly mammoth with a tiny voice and a ticklish trunk.",
+  "height": 5.0,
+  "tags": [
+    "giant",
+    "furry",
+    "comedy"
+  ],
+  "rig": "bhombol_rig",
+  "trunk_joints": 16,
+  "mouth_shapes": [
+    "open",
+    "wide_open",
+    "smile",
+    "frown",
+    "ooh",
+    "stretch",
+    "puff",
+    "press"
+  ],
+  "voice": {
+    "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+    "pitch": 3.0,
+    "note": "tiny voice, huge body"
+  },
+  "bn": "বিশাল, নরম মনের ম্যামথ; গলাটা ছোট্ট আর শুঁড়ে সহজেই সুড়সুড়ি লাগে।",
+  "unit": 1.7,
+  "top": 5.0,
+  "eyes": [
+    0.56,
+    -1.335,
+    4.36
+  ],
+  "chin": 2.668,
+  "waist": 2.2,
+  "width": 2.6,
+  "mouth": [
+    0.0,
+    -1.457,
+    2.94
+  ]
+}

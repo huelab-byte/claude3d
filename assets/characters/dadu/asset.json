@@ -1,0 +1,60 @@
+{
+  "name": "dadu",
+  "kind": "characters",
+  "collection": "CH_dadu",
+  "file": "dadu.blend",
+  "updated": "2026-12-24",
+  "figure": "person",
+  "hand": 0.144,
+  "relax": 0.27,
+  "body": "biped",
+  "height": 1.6,
+  "unit": 0.3902,
+  "top": 1.6,
+  "eyes": [
+    0.0687,
+    -0.1213,
+    1.401
+  ],
+  "chin": 1.21,
+  "waist": 0.902,
+  "hip": 0.719,
+  "knee": 0.396,
+  "width": 0.662,
+  "leg": 0.652,
+  "foot_x": 0.111,
+  "rig": "dadu_rig",
+  "brow_range": 0.0265,
+  "brow_lift": 0.0016,
+  "dangly": [],
+  "mouth": [
+    0.0,
+    -0.147,
+    1.283
+  ],
+  "mouth_shapes": [
+    "open",
+    "wide_open",
+    "smile",
+    "frown",
+    "ooh",
+    "stretch",
+    "puff",
+    "press"
+  ],
+  "look": {},
+  "lid_open": 50,
+  "lid_low": 26,
+  "brow_fit": true,
+  "label": "Dadu",
+  "bn": "দাদু",
+  "about": "the grandfather who tells stories",
+  "voice": {
+    "voice_id": "pqHfZKP75CvOlQylNhV4",
+    "pitch": 0.0,
+    "note": "old_man"
+  },
+  "tags": [
+    "family"
+  ]
+}

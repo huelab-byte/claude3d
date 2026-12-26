@@ -1,0 +1,62 @@
+{
+  "name": "plop",
+  "kind": "characters",
+  "collection": "CH_plop",
+  "file": "plop.blend",
+  "updated": "2026-12-24",
+  "figure": "thing",
+  "hand": 0.12,
+  "gait": "crawl",
+  "chain": [
+    0.2,
+    0.405,
+    0.61
+  ],
+  "body": "biped",
+  "height": 0.822,
+  "unit": 0.54,
+  "top": 0.822,
+  "eyes": [
+    0.1026,
+    -0.175,
+    0.5802
+  ],
+  "chin": 0.282,
+  "waist": 0.198,
+  "hip": 0.043,
+  "knee": 0.059,
+  "width": 0.59,
+  "leg": -0.032,
+  "foot_x": 0.077,
+  "rig": "plop_rig",
+  "brow_range": 0.0405,
+  "brow_lift": 0.0097,
+  "dangly": [],
+  "mouth": [
+    0.0,
+    -0.258,
+    0.426
+  ],
+  "mouth_shapes": [
+    "open",
+    "wide_open",
+    "smile",
+    "frown",
+    "ooh",
+    "stretch",
+    "puff",
+    "press"
+  ],
+  "look": {},
+  "label": "Plop",
+  "bn": "প্লপ",
+  "about": "a plump teal grub to whom every accident happens",
+  "voice": {
+    "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+    "pitch": 4.0,
+    "note": "naughty_animal"
+  },
+  "tags": [
+    "bug"
+  ]
+}

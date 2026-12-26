@@ -1,0 +1,60 @@
+{
+  "name": "dr_vex",
+  "kind": "characters",
+  "collection": "CH_dr_vex",
+  "file": "dr_vex.blend",
+  "updated": "2026-12-24",
+  "figure": "person",
+  "hand": 0.145,
+  "relax": 0.27,
+  "body": "biped",
+  "height": 1.72,
+  "unit": 0.3865,
+  "top": 1.72,
+  "eyes": [
+    0.068,
+    -0.1199,
+    1.526
+  ],
+  "chin": 1.333,
+  "waist": 0.998,
+  "hip": 0.805,
+  "knee": 0.439,
+  "width": 0.714,
+  "leg": 0.739,
+  "foot_x": 0.118,
+  "rig": "dr_vex_rig",
+  "brow_range": 0.0263,
+  "brow_lift": 0.0015,
+  "dangly": [],
+  "mouth": [
+    0.0,
+    -0.151,
+    1.408
+  ],
+  "mouth_shapes": [
+    "open",
+    "wide_open",
+    "smile",
+    "frown",
+    "ooh",
+    "stretch",
+    "puff",
+    "press"
+  ],
+  "look": {},
+  "lid_open": 50,
+  "lid_low": 26,
+  "brow_fit": true,
+  "label": "Dr. Vex",
+  "bn": "ড. ভেক্স",
+  "about": "a vain inventor with bad plans",
+  "voice": {
+    "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+    "pitch": -1.5,
+    "note": "villain"
+  },
+  "tags": [
+    "villain"
+  ]
+}

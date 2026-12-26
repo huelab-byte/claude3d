@@ -1,0 +1,61 @@
+{
+  "name": "leo",
+  "kind": "characters",
+  "collection": "CH_leo",
+  "file": "leo.blend",
+  "updated": "2026-12-24",
+  "figure": "person",
+  "hand": 0.123,
+  "relax": 0.27,
+  "body": "biped",
+  "height": 1.15,
+  "unit": 0.3898,
+  "top": 1.244,
+  "eyes": [
+    0.0725,
+    -0.1069,
+    0.9375
+  ],
+  "chin": 0.76,
+  "waist": 0.556,
+  "hip": 0.433,
+  "knee": 0.254,
+  "width": 0.465,
+  "leg": 0.367,
+  "foot_x": 0.082,
+  "rig": "leo_rig",
+  "brow_range": 0.0265,
+  "brow_lift": 0.0016,
+  "dangly": [],
+  "mouth": [
+    0.0,
+    -0.148,
+    0.842
+  ],
+  "mouth_shapes": [
+    "open",
+    "wide_open",
+    "smile",
+    "frown",
+    "ooh",
+    "stretch",
+    "puff",
+    "press"
+  ],
+  "look": {},
+  "lid_open": 54,
+  "lid_low": 26,
+  "brow_fit": true,
+  "label": "Leo",
+  "bn": "লিও",
+  "about": "a boy astronaut with a jetpack",
+  "voice": {
+    "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+    "pitch": 1.0,
+    "note": "boy2"
+  },
+  "tags": [
+    "hero",
+    "space"
+  ]
+}

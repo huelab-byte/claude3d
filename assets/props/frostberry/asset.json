@@ -1,0 +1,22 @@
+{
+  "name": "frostberry",
+  "kind": "props",
+  "collection": "PR_frostberry",
+  "file": "frostberry.blend",
+  "updated": "2026-12-22",
+  "label": "ফ্রস্টবেরি (Frostberry)",
+  "about": "Shiny red berry on a stretchy stem; the thing everyone wants.",
+  "radius": 0.138,
+  "stem": 0.3,
+  "tags": [
+    "berry",
+    "food",
+    "plant"
+  ],
+  "controls": [
+    "berry",
+    "tip",
+    "base"
+  ],
+  "bn": "চকচকে লাল বেরি, বোঁটা টানলে লম্বা হয়; সবাই এটাই চায়।"
+}

@@ -1,0 +1,47 @@
+# Your key. Never share it.
+.env
+.env.*
+!.env.example
+
+# What setup.ps1 downloads
+/tools/
+/.venv/
+
+# What the studio makes again by itself: finished sounds, models, portraits
+/cache/
+/assets/characters/*/*.blend
+/assets/characters/*/*.png
+
+# Films: only the story goes into the repository, never the pictures, sounds and videos made from it
+/films/*/work*/
+/films/*/acts/__pycache__/
+/films/**/*.mp4
+/films/**/*.mov
+/films/**/*.webm
+/films/**/*.wav
+/films/**/*.mp3
+/films/**/*.srt
+/films/**/*.png
+/films/**/*.jpg
+/films/*/.busy
+
+# Samples may come from other people's videos
+/samples/*
+!/samples/last_berry/
+
+# Python
+__pycache__/
+*.pyc
+
+# Claude: your own settings
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Windows, macOS, editors
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*.blend1
+*.log

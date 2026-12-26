@@ -1,0 +1,57 @@
+{
+  "name": "buzzby",
+  "kind": "characters",
+  "collection": "CH_buzzby",
+  "file": "buzzby.blend",
+  "updated": "2026-12-24",
+  "figure": "thing",
+  "hand": 0.118,
+  "gait": "hover",
+  "body": "biped",
+  "height": 1.017,
+  "unit": 0.46,
+  "top": 1.017,
+  "eyes": [
+    0.092,
+    -0.1787,
+    0.7983
+  ],
+  "chin": 0.557,
+  "waist": 0.33,
+  "hip": 0.158,
+  "knee": 0.116,
+  "width": 0.46,
+  "leg": 0.094,
+  "foot_x": 0.042,
+  "rig": "buzzby_rig",
+  "brow_range": 0.0345,
+  "brow_lift": 0.0083,
+  "dangly": [],
+  "mouth": [
+    0.0,
+    -0.242,
+    0.672
+  ],
+  "mouth_shapes": [
+    "open",
+    "wide_open",
+    "smile",
+    "frown",
+    "ooh",
+    "stretch",
+    "puff",
+    "press"
+  ],
+  "look": {},
+  "label": "Buzzby",
+  "bn": "বাজবি",
+  "about": "an over-excited bee who hovers all day",
+  "voice": {
+    "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+    "pitch": 5.0,
+    "note": "bird"
+  },
+  "tags": [
+    "bug"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "name": "mini",
+  "kind": "characters",
+  "collection": "CH_mini",
+  "file": "mini.blend",
+  "updated": "2026-12-24",
+  "figure": "person",
+  "hand": 0.11,
+  "relax": 0.27,
+  "body": "biped",
+  "height": 1.08,
+  "unit": 0.3661,
+  "top": 1.08,
+  "eyes": [
+    0.0688,
+    -0.102,
+    0.8805
+  ],
+  "chin": 0.714,
+  "waist": 0.522,
+  "hip": 0.407,
+  "knee": 0.238,
+  "width": 0.429,
+  "leg": 0.345,
+  "foot_x": 0.074,
+  "rig": "mini_rig",
+  "brow_range": 0.0249,
+  "brow_lift": 0.0015,
+  "dangly": [
+    [
+      "braidsL1",
+      "braidsL2",
+      "braidsL3",
+      "braidsL4"
+    ],
+    [
+      "braidsR1",
+      "braidsR2",
+      "braidsR3",
+      "braidsR4"
+    ]
+  ],
+  "mouth": [
+    0.0,
+    -0.134,
+    0.792
+  ],
+  "mouth_shapes": [
+    "open",
+    "wide_open",
+    "smile",
+    "frown",
+    "ooh",
+    "stretch",
+    "puff",
+    "press"
+  ],
+  "look": {},
+  "lid_open": 54,
+  "lid_low": 26,
+  "brow_fit": true,
+  "label": "Mini",
+  "bn": "মিনি",
+  "about": "Rafi's clever little sister",
+  "voice": {
+    "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+    "pitch": 3.0,
+    "note": "girl"
+  },
+  "tags": [
+    "family"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "name": "stripes",
+  "kind": "characters",
+  "collection": "CH_stripes",
+  "file": "stripes.blend",
+  "updated": "2026-12-24",
+  "figure": "animal",
+  "hand": 0.199,
+  "body": "biped",
+  "height": 1.55,
+  "unit": 0.6405,
+  "top": 1.55,
+  "eyes": [
+    0.1255,
+    -0.186,
+    1.2618
+  ],
+  "chin": 0.91,
+  "waist": 0.487,
+  "hip": 0.288,
+  "knee": 0.179,
+  "width": 0.673,
+  "leg": 0.199,
+  "foot_x": 0.141,
+  "rig": "stripes_rig",
+  "brow_range": 0.048,
+  "brow_lift": 0.0115,
+  "dangly": [
+    [
+      "tail",
+      "tail2",
+      "tail3",
+      "tail4",
+      "tail5"
+    ]
+  ],
+  "mouth": [
+    0.0,
+    -0.318,
+    1.048
+  ],
+  "mouth_shapes": [
+    "open",
+    "wide_open",
+    "smile",
+    "frown",
+    "ooh",
+    "stretch",
+    "puff",
+    "press"
+  ],
+  "look": {},
+  "relax": 0.52,
+  "label": "Stripes",
+  "bn": "স্ট্রাইপস",
+  "about": "a proud tiger",
+  "voice": {
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "pitch": -2.0,
+    "note": "big_animal"
+  },
+  "tags": [
+    "animal",
+    "forest"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "name": "thorn",
+  "kind": "characters",
+  "collection": "CH_thorn",
+  "file": "thorn.blend",
+  "updated": "2026-12-24",
+  "figure": "thing",
+  "hand": 0.2,
+  "body": "biped",
+  "height": 1.171,
+  "unit": 0.5,
+  "top": 1.272,
+  "eyes": [
+    0.1025,
+    -0.2377,
+    0.95
+  ],
+  "chin": 0.671,
+  "waist": 0.426,
+  "hip": 0.24,
+  "knee": 0.157,
+  "width": 0.88,
+  "leg": 0.131,
+  "foot_x": 0.087,
+  "rig": "thorn_rig",
+  "brow_range": 0.0375,
+  "brow_lift": 0.009,
+  "dangly": [],
+  "mouth": [
+    0.0,
+    -0.345,
+    0.82
+  ],
+  "mouth_shapes": [
+    "open",
+    "wide_open",
+    "smile",
+    "frown",
+    "ooh",
+    "stretch",
+    "puff",
+    "press"
+  ],
+  "look": {},
+  "label": "Thorn",
+  "bn": "থর্ন",
+  "about": "a spiky henchman, not very bright",
+  "voice": {
+    "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+    "pitch": 0.0,
+    "note": "warrior"
+  },
+  "tags": [
+    "alien",
+    "villain"
+  ]
+}

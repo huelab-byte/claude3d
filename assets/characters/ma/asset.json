@@ -1,0 +1,60 @@
+{
+  "name": "ma",
+  "kind": "characters",
+  "collection": "CH_ma",
+  "file": "ma.blend",
+  "updated": "2026-12-24",
+  "figure": "person",
+  "hand": 0.135,
+  "relax": 0.32,
+  "body": "biped",
+  "height": 1.72,
+  "unit": 0.3865,
+  "top": 1.72,
+  "eyes": [
+    0.0696,
+    -0.1124,
+    1.5236
+  ],
+  "chin": 1.333,
+  "waist": 0.991,
+  "hip": 0.807,
+  "knee": 0.44,
+  "width": 0.645,
+  "leg": 0.741,
+  "foot_x": 0.104,
+  "rig": "ma_rig",
+  "brow_range": 0.0263,
+  "brow_lift": 0.0015,
+  "dangly": [],
+  "mouth": [
+    0.0,
+    -0.14,
+    1.413
+  ],
+  "mouth_shapes": [
+    "open",
+    "wide_open",
+    "smile",
+    "frown",
+    "ooh",
+    "stretch",
+    "puff",
+    "press"
+  ],
+  "look": {},
+  "lid_open": 50,
+  "lid_low": 26,
+  "brow_fit": true,
+  "label": "Ma",
+  "bn": "মা",
+  "about": "the mother in a red saree",
+  "voice": {
+    "voice_id": "EXAVITQu4vr4xnSDxMaL",
+    "pitch": 0.0,
+    "note": "woman"
+  },
+  "tags": [
+    "family"
+  ]
+}

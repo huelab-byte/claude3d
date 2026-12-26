@@ -1,0 +1,14 @@
+* text=auto
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.sh  text eol=lf
+*.py  text eol=lf
+.env.example text eol=crlf
+*.png   binary
+*.jpg   binary
+*.blend binary
+*.ttf   binary
+
+# not counted as code on the page of the repository
+docs/**    linguist-documentation
+samples/** linguist-vendored

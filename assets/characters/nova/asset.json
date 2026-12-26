@@ -1,0 +1,72 @@
+{
+  "name": "nova",
+  "kind": "characters",
+  "collection": "CH_nova",
+  "file": "nova.blend",
+  "updated": "2026-12-24",
+  "figure": "person",
+  "hand": 0.127,
+  "relax": 0.32,
+  "body": "biped",
+  "height": 1.48,
+  "unit": 0.3844,
+  "top": 1.48,
+  "eyes": [
+    0.0723,
+    -0.1068,
+    1.2801
+  ],
+  "chin": 1.096,
+  "waist": 0.813,
+  "hip": 0.658,
+  "knee": 0.365,
+  "width": 0.562,
+  "leg": 0.593,
+  "foot_x": 0.094,
+  "rig": "nova_rig",
+  "brow_range": 0.0261,
+  "brow_lift": 0.0015,
+  "dangly": [
+    [
+      "ponytail1",
+      "ponytail2",
+      "ponytail3",
+      "ponytail4"
+    ],
+    [
+      "cape1",
+      "cape2",
+      "cape3"
+    ]
+  ],
+  "mouth": [
+    0.0,
+    -0.141,
+    1.176
+  ],
+  "mouth_shapes": [
+    "open",
+    "wide_open",
+    "smile",
+    "frown",
+    "ooh",
+    "stretch",
+    "puff",
+    "press"
+  ],
+  "look": {},
+  "lid_open": 50,
+  "lid_low": 26,
+  "brow_fit": true,
+  "label": "Nova",
+  "bn": "নোভা",
+  "about": "a young superhero, fast and fearless",
+  "voice": {
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "pitch": 0.0,
+    "note": "teen_girl"
+  },
+  "tags": [
+    "hero"
+  ]
+}

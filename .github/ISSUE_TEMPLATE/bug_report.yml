@@ -1,0 +1,34 @@
+name: Something does not work
+description: A command stops, a picture looks wrong, the sound is missing
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please look at [Troubleshooting](https://github.com/huelab-byte/claude3d/blob/main/docs/troubleshooting.md) first.
+        **Never post your ElevenLabs key or your file `.env.local`.**
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you write or start, what did you expect, and what came instead? Pictures help.
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: What does ".\studio doctor" print?
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: The last lines of the report
+      description: Only if a command stopped. What stood on the screen, or the end of films/<film>/work/build_<scene>.log
+      render: text
+  - type: input
+    id: computer
+    attributes:
+      label: Your computer
+      placeholder: Windows 11, RTX 3060 12 GB, 32 GB of memory

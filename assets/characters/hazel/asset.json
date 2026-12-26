@@ -1,0 +1,63 @@
+{
+  "name": "hazel",
+  "kind": "characters",
+  "collection": "CH_hazel",
+  "file": "hazel.blend",
+  "updated": "2026-12-24",
+  "figure": "animal",
+  "hand": 0.106,
+  "body": "biped",
+  "height": 1.0,
+  "unit": 0.495,
+  "top": 1.158,
+  "eyes": [
+    0.105,
+    -0.1272,
+    0.7673
+  ],
+  "chin": 0.505,
+  "waist": 0.277,
+  "hip": 0.173,
+  "knee": 0.111,
+  "width": 0.386,
+  "leg": 0.121,
+  "foot_x": 0.097,
+  "rig": "hazel_rig",
+  "brow_range": 0.0371,
+  "brow_lift": 0.0089,
+  "dangly": [
+    [
+      "tail",
+      "tail2"
+    ]
+  ],
+  "mouth": [
+    0.0,
+    -0.237,
+    0.615
+  ],
+  "mouth_shapes": [
+    "open",
+    "wide_open",
+    "smile",
+    "frown",
+    "ooh",
+    "stretch",
+    "puff",
+    "press"
+  ],
+  "look": {},
+  "relax": 0.5,
+  "label": "Hazel",
+  "bn": "হেজেল",
+  "about": "a squirrel with too many plans",
+  "voice": {
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "pitch": 3.6,
+    "note": "girl2"
+  },
+  "tags": [
+    "animal",
+    "forest"
+  ]
+}

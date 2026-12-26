@@ -1,0 +1,13 @@
+{
+  "name": "ice_shards",
+  "kind": "props",
+  "collection": "PR_ice_shards",
+  "file": "ice_shards.blend",
+  "updated": "2026-12-23",
+  "about": "Picked from frost_valley: shards.1. 2.2 x 1.9 x 3.0 units.",
+  "height": 3.04,
+  "tags": [
+    "scenery"
+  ],
+  "bn": "মাটি ফুঁড়ে ওঠা বরফের ফলা।"
+}

@@ -1,0 +1,57 @@
+{
+  "name": "gorr",
+  "kind": "characters",
+  "collection": "CH_gorr",
+  "file": "gorr.blend",
+  "updated": "2026-12-24",
+  "figure": "thing",
+  "hand": 0.285,
+  "body": "biped",
+  "height": 1.126,
+  "unit": 0.42,
+  "top": 1.138,
+  "eyes": [
+    0.0798,
+    -0.2519,
+    0.9949
+  ],
+  "chin": 0.706,
+  "waist": 0.416,
+  "hip": 0.239,
+  "knee": 0.157,
+  "width": 1.55,
+  "leg": 0.122,
+  "foot_x": 0.157,
+  "rig": "gorr_rig",
+  "brow_range": 0.0315,
+  "brow_lift": 0.0076,
+  "dangly": [],
+  "mouth": [
+    0.0,
+    -0.362,
+    0.858
+  ],
+  "mouth_shapes": [
+    "open",
+    "wide_open",
+    "smile",
+    "frown",
+    "ooh",
+    "stretch",
+    "puff",
+    "press"
+  ],
+  "look": {},
+  "label": "Gorr",
+  "bn": "গর",
+  "about": "a walking rock with fire in the cracks",
+  "voice": {
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "pitch": -3.5,
+    "note": "giant"
+  },
+  "tags": [
+    "alien",
+    "monster"
+  ]
+}

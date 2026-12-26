@@ -1,0 +1,59 @@
+{
+  "name": "pip",
+  "kind": "characters",
+  "collection": "CH_pip",
+  "file": "pip.blend",
+  "updated": "2026-12-24",
+  "figure": "animal",
+  "hand": 0.106,
+  "wings": true,
+  "body": "biped",
+  "height": 1.0,
+  "unit": 0.4608,
+  "top": 1.082,
+  "eyes": [
+    0.0959,
+    -0.1722,
+    0.7949
+  ],
+  "chin": 0.539,
+  "waist": 0.369,
+  "hip": 0.184,
+  "knee": 0.122,
+  "width": 0.627,
+  "leg": 0.127,
+  "foot_x": 0.105,
+  "rig": "pip_rig",
+  "brow_range": 0.0346,
+  "brow_lift": 0.0083,
+  "dangly": [],
+  "mouth": [
+    0.0,
+    -0.287,
+    0.707
+  ],
+  "mouth_shapes": [
+    "open",
+    "wide_open",
+    "smile",
+    "frown",
+    "ooh",
+    "stretch",
+    "puff",
+    "press"
+  ],
+  "look": {},
+  "relax": 0.62,
+  "label": "Pip",
+  "bn": "পিপ",
+  "about": "a brave little penguin",
+  "voice": {
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "pitch": 5.0,
+    "note": "small_animal"
+  },
+  "tags": [
+    "animal",
+    "snow"
+  ]
+}
