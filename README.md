@@ -127,7 +127,7 @@ flowchart LR
     D --> F["<b>ffmpeg</b><br>cut, subtitles, cover"]
     E --> F
     F --> G(["Your film"])
-    G ~~~ H[" "]
+    G ~~~ H["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
     style H fill:none,stroke:none
 ```
 
