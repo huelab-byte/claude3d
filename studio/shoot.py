@@ -51,6 +51,8 @@ def main():
     ev = sc.view_settings.exposure
     render.setup(sc, w, h, int(o.get("samples", q["samples"])), blur="no-blur" not in o and (quality != "fast" or "blur" in o), noise=float(o.get("noise", q.get("noise", 0.1))), fps=info["fps"], quality=quality)
     sc.view_settings.exposure = ev
+    if "1024" in sc.eevee.bl_rna.properties["shadow_pool_size"].enum_items:                 # a street full of houses needs more room for its shadows than there is by default: those left out at random were patches of light that flickered
+        sc.eevee.shadow_pool_size = "1024"
     r = sc.render
     r.image_settings.file_format = "PNG"
     r.image_settings.color_depth = "8"

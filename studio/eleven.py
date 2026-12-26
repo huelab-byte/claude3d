@@ -37,6 +37,7 @@ class Unavailable(RuntimeError):
 
 
 KEY_NAMES = ("ELEVENLABS_API_KEY", "ELEVENLAB_API_KEY", "ELEVEN_API_KEY", "ELEVENLAB_API_KYE", "ELEVENLABS_API_KYE")
+ENTER = "in Claude type /set-api-key, or run: .\\studio key"              # key.ps1: a window takes the key, nobody else sees it
 
 
 def key():
@@ -47,7 +48,22 @@ def key():
             for k in KEY_NAMES:
                 if env.get(k, "").strip():
                     return env[k].strip()
-    raise SystemExit("No ElevenLabs key found. Put ELEVENLABS_API_KEY=... in .env.local")
+    raise SystemExit(f"No ElevenLabs key yet ({ENTER})")
+
+
+def refused(r):
+    """Why ElevenLabs turns the key or the account down, in plain words. "" = something else is the matter."""
+    t = r.text.lower()
+    if "quota" in t or "insufficient_credits" in t:
+        return "the ElevenLabs credits are used up"
+    if "missing_permissions" in t or "insufficient_permissions" in t:
+        what = re.search(r"permission (\w+_\w+)", t)
+        return f"the ElevenLabs key has no permission for this{' (' + what.group(1) + ')' if what else ''}: allow it at elevenlabs.io, API Keys"
+    if "unusual_activity" in t:
+        return "ElevenLabs has stopped the free account here (a VPN can be the reason)"
+    if "invalid_api_key" in t or r.status_code == 401:
+        return f"ElevenLabs does not accept the key ({ENTER})"
+    return ""
 
 
 def decode(path):
@@ -90,9 +106,11 @@ def _post(path, body, params=None, tries=4):
         if r.status_code in (429, 500, 502, 503) and i - busy < tries - 1:
             time.sleep(3 * (i - busy + 1))
             continue
-        if r.status_code == 401 or "quota" in r.text:
-            DOWN = "the ElevenLabs credits are used up" if "quota" in r.text else "ElevenLabs does not accept the key in .env.local"
-            raise Unavailable(DOWN)
+        why = refused(r)
+        if why:
+            if "permission" not in why:                                    # that one may be missing for music only: go on asking for the rest
+                DOWN = why
+            raise Unavailable(why)
         raise RuntimeError(f"ElevenLabs {path}: {r.status_code} {r.text[:400]}")
 
 

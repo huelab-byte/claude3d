@@ -15,12 +15,10 @@ Everything goes into this folder. Nothing is installed in Windows, so there is n
 2. **Run** `powershell -ExecutionPolicy Bypass -File setup.ps1` in the background and tell the user it takes 5 to 20 minutes, depending on the internet (about 650 MB: Blender, ffmpeg, Python libraries).
    It may be started again at any time and carries on where it stopped. A line that begins with STOPPED says what is wrong.
 3. **Read the list at the end** (`.\studio doctor` prints it again). Every line should say OK. LOOK at ElevenLabs only means that the key is still missing.
-4. **The key for the voices.** The setup has made `.env.local`, a copy of `.env.example`. Open it for the user: `notepad .env.local`. Tell them:
-   elevenlabs.io, sign in (a free account is enough to begin), Developers, API Keys, Create Key, copy it, paste it after `ELEVENLABS_API_KEY=` and save.
-   Never ask them to paste the key into this chat, never read, print or repeat the content of that file. `.\studio doctor` shows whether the key works.
-   A free account has 10,000 credits a month and no licence for commercial use; music from ElevenLabs needs a paid plan, until then the studio plays its own simple music.
-   No key at all is fine too: films without words work, with home-made sounds and music.
-5. **A first proof, one minute**: `.\studio new hello` (a small ready-made story), then `.\studio board hello --mute`. The two bugs in it are modelled first, once, about a minute each. Look at `films/hello/board.png` yourself and show it to the user.
-6. **Say what comes next**, with one example they can copy: `/video a tiny ghost who is afraid of the dark, 15 seconds, for Reels`. New characters: `/character ...`.
+4. **A first proof, one minute**: `.\studio new hello` (a small ready-made story), then `.\studio board hello --mute`. The two bugs in it are modelled first, once, about a minute each. Look at `films/hello/board.png` yourself and show it to the user.
+5. **Say what comes next**, in this order:
+   - The voices: they type `/set-api-key`. A small window takes the key of elevenlabs.io (a free account is enough to begin), you never see it. They say yes instead of typing it: do what that skill says.
+     Later is fine too: films without words work without a key, with home-made sounds and music. Never ask for the key in this chat, never open, print or repeat the content of `.env.local`.
+   - The first cartoon, with one example they can copy: `/video a tiny ghost who is afraid of the dark, 15 seconds, for Reels`. New characters: `/character ...`.
 
 When something fails: the end of the message names the reason. Missing memory is the most common one (close the browser and games, try again). `.\studio test plan` checks the parts without drawing.

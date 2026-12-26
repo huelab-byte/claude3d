@@ -75,8 +75,8 @@ A video you like can show the way: `/video C:\Videos\sample.mp4 tell it like thi
 
 | You need | |
 |---|---|
-| **Computer** | Windows 10 or 11, an NVIDIA graphics card, 16 GB of memory, 20 GB of free space |
 | **Claude** | the [Claude app](https://claude.com/download) with a Pro plan or higher (the free plan does not include Claude Code) |
+| **Computer** | Windows 10 or 11, best with an NVIDIA graphics card, 16 GB of memory and 20 GB of free space |
 | **ElevenLabs** | optional, for voices and music. A free account is enough to begin |
 
 **1. Get the project.** [Download the ZIP](https://github.com/huelab-byte/claude3d/archive/refs/heads/main.zip) and unpack it, or clone it:
@@ -93,7 +93,15 @@ git clone --depth 1 https://github.com/huelab-byte/claude3d.git
 /setup
 ```
 
-**4. Add your key** (optional). Claude opens the file `.env.local`, your own copy of [`.env.example`](.env.example). Paste your key from [elevenlabs.io](https://elevenlabs.io) after `ELEVENLABS_API_KEY=` and save. The file stays on your computer. Never write the key into the chat.
+**4. Add your key** (optional, for voices and music).
+
+```
+/set-api-key
+```
+
+A small window opens. Paste your key from [elevenlabs.io](https://elevenlabs.io/app/developers/api-keys) and press Save. It goes straight into the file `.env.local` on your computer. Claude never sees it. You never have to write it into the chat.
+
+<img src="docs/images/key.png" alt="The window that asks for the key" width="420">
 
 **5. Make a cartoon.** In any language you like:
 

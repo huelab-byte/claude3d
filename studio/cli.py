@@ -24,6 +24,7 @@
   Single steps and care
     studio sound my_film    studio finish my_film    studio thumb my_film "Text on the cover"
     studio clean my_film                remove the drawn pictures of a finished film (asks nothing, keeps the video)
+    studio key                          a small window takes the ElevenLabs key and saves it (in Claude: /set-api-key)
     studio doctor                       is everything installed?         studio test     does everything still work?
 
 Options:  --size wide|tall|square|portrait|cinema  (several: wide,tall)   --quality fast|good|best   --shots s01,s02
@@ -497,6 +498,17 @@ def cmd_doctor(_, o):
     python("check.py", "--doctor")
 
 
+def cmd_key(text, o):
+    """A window of its own (key.ps1) takes the key and writes it into .env.local. Neither this program nor Claude gets to see it."""
+    if text or o:
+        sys.exit("Please never write a key into a command, it can be read there. Delete that one at elevenlabs.io, make a new one,\n"
+                 "type only   studio key   and put it into the window.")
+    seen = subprocess.STARTUPINFO(dwFlags=subprocess.STARTF_USESHOWWINDOW, wShowWindow=1)       # started by a hidden program it would be hidden too
+    shell = pathlib.Path(os.environ.get("SystemRoot", r"C:\Windows")) / "System32" / "WindowsPowerShell" / "v1.0" / "powershell.exe"
+    print("A small window is open on the screen, it asks for the key.", flush=True)
+    sys.exit(subprocess.run([str(shell), "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ROOT / "studio" / "key.ps1")], stdin=subprocess.DEVNULL, startupinfo=seen, creationflags=subprocess.CREATE_NO_WINDOW).returncode)
+
+
 def cmd_test(what, o):
     python("selftest.py", *([what] if what else []), *o.get("more", []))
 
@@ -523,7 +535,7 @@ def main():
         else:
             name = a[i]
         i += 1
-    if a[0] not in ("list", "words", "doctor", "test") and not name:
+    if a[0] not in ("list", "words", "doctor", "test", "key") and not name:
         sys.exit(f"Which one? For example: studio {a[0]} my_film")
     if a[0] in ("plan", "board", "preview", "make", "film", "sound", "finish", "thumb", "clean"):
         with turns.only(film_dir(name) / ".busy", f"The film '{name}'"):

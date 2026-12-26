@@ -26,6 +26,7 @@ It lists what is installed and what is missing. Every line should say `OK`; only
 | `The graphics card stays full` | Another program uses the graphics card. Close it and start again. |
 | `Blender stopped with an error` | The end of `films/my_film/work/build_<scene>.log` names the reason. |
 | `... is being worked on in another window right now` | Two commands on one film. Wait for the first one. |
+| Patches of light flicker on the ground, `there was no room for all the shadows` | The scene has too much in it. Take fewer props and characters, or split it into two scenes. |
 | It takes very long | `--quality fast` is the quick one. Watch `.\studio preview my_film` first, and draw only what has changed: `.\studio make my_film` does that by itself. |
 | The disk is full | A minute of film leaves about 1 GB of single pictures. `.\studio clean my_film` removes them; the finished film stays. |
 
@@ -33,8 +34,10 @@ It lists what is installed and what is missing. Every line should say `OK`; only
 
 | What you see | What to do |
 |---|---|
-| `No ElevenLabs key found` | Paste your key into `.env.local`, right after `ELEVENLABS_API_KEY=`, and save. No file of this name? Copy `.env.example` and call the copy `.env.local`. |
-| `ElevenLabs does not accept the key` | Copy it again from elevenlabs.io (Developers, API Keys). It must be the whole key, without spaces. |
+| `No ElevenLabs key yet` | Send `/set-api-key`, or run `.\studio key`, and paste your key into the window. |
+| `ElevenLabs does not accept the key` | Make a new one at [elevenlabs.io](https://elevenlabs.io/app/developers/api-keys) and put it in the same way. |
+| `the ElevenLabs key has no permission for this` | The key is a restricted one. Allow Text to Speech, Sound Effects, Music and Speech to Text for it, or make a key without restrictions. |
+| The window for the key does not come up | Look behind the other windows. By hand: open `.env.local` in Notepad, paste the key right after `ELEVENLABS_API_KEY=` and save. No file of this name? Copy `.env.example` and call the copy `.env.local`. |
 | `the ElevenLabs credits are used up` | Wait for the next month or take a bigger plan. `--no-credits` makes the sound from what is already there. |
 | The music is simple | Music from ElevenLabs needs a paid plan. Until then the studio plays its own. |
 | No voices wanted | `--mute`, or a story without words. |

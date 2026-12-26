@@ -109,7 +109,7 @@ def doctor():
         c = credits(eleven)
         say(True, "ElevenLabs", c)
     except (Exception, SystemExit) as e:
-        say(False, "ElevenLabs", f"{str(e)[:90] or type(e).__name__}: without it films stay without new voices")
+        say(False, "ElevenLabs", f"{str(e)[:130] or type(e).__name__}. Without it films stay without new voices")
     n = len(list(ROOT.glob("assets/characters/*/*.blend")))
     say(True, "characters", f"{n} modelled, {len(list(ROOT.glob('assets/characters/*/build.py')))} known (the others are modelled when a film needs them)")
     say((ROOT / ".claude" / "skills" / "video" / "SKILL.md").exists(), "/video command", "for Claude")
@@ -118,9 +118,15 @@ def doctor():
 
 def credits(eleven):
     import requests
-    key = next((getattr(eleven, n)() for n in ("key", "api_key", "_key") if hasattr(eleven, n)), None)
-    r = requests.get("https://api.elevenlabs.io/v1/user/subscription", headers={"xi-api-key": key}, timeout=15)
-    r.raise_for_status()
+    try:
+        r = requests.get(eleven.API + "user/subscription", headers={"xi-api-key": eleven.key()}, timeout=15)
+    except requests.RequestException:
+        raise RuntimeError("no connection to elevenlabs.io") from None
+    why = eleven.refused(r)
+    if "permission" in why:                                                # a key that may not look at the account speaks all the same
+        return "the key works (it may not show the credits)"
+    if why or r.status_code != 200:
+        raise RuntimeError(why or f"elevenlabs.io answered {r.status_code}, try again later")
     j = r.json()
     return f"{j['character_limit'] - j['character_count']:,} of {j['character_limit']:,} credits left"
 

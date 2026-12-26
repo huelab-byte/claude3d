@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 (2026-12-26)
+
+- `/set-api-key`: a small window takes your ElevenLabs key and saves it on your computer. Claude never sees it
+- Claude may not open the file with the key (`.claude/settings.json`)
+- Clear messages when a key is wrong, restricted or out of credits
+- Streets full of houses: patches of light no longer flicker on the ground (there is room for all the shadows now)
+
 ## 1.0.0 (2026-12-26)
 
 The first public version.

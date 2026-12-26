@@ -66,6 +66,8 @@ figure.py           the body they all share; people.py (faces, skin, hands), hai
 - The memory is shared with other programs. With less than about 8 GB free Blender stops, or ends normally with pink and purple skin and cloth ("C9999: out of memory" in the log),
   once even with black clothes and grass in the sky and nothing in the log. `turns.patience` waits for memory before every picture, `turns.hands` says how many Blenders fit side by side,
   `farm.py` and `cli.py` notice the rest and draw again. A strange picture: draw it once more before looking for a fault in the code. Start one Blender at a time.
+- Patches of light that come and go on the ground from picture to picture (Max's city, 2,500 times): EEVEE had no room for all the shadows, `render_1.log` says "Shadow buffer full".
+  `shoot.py` gives them 1024 MB, `farm.py` tells when that is not enough either. Both files are not part of the fingerprint: nothing becomes stale.
 - Somebody who changes places at a cut: every shot has two extra pictures at each end for the motion blur. `_cut` and `_hold` in `direct.py` and `since` in `moves.py` keep the old place out of the new picture.
 - `Performer.eyes()` may only be kept once `settled` is set: before that the ways are not laid out yet and everybody would look at where somebody used to be.
 - Colour borders between big faces look like saw teeth: soft edges or an own mesh.
@@ -74,7 +76,7 @@ figure.py           the body they all share; people.py (faces, skin, hands), hai
 - Bhombol's trunk hides his mouth. When he speaks turn him a few degrees.
 - `--quality good` (Cycles) used to draw dark hair and coloured fur far too pale. The people of `people.py` and the new animals (Aska, Yuko, Pip) are right in both engines (looked at on 24.12.2026); look at one picture of anybody else with coloured fur first.
 - Materials with a glow must not count as lamps (`render.setup` takes care of it); set `m["lamp"] = True` if one should light the scene.
-- The ElevenLabs key is in `.env.local`. Never print it. Finished sounds are kept in `cache/`, so only new ones cost credits.
+- The ElevenLabs key is in `.env.local`. Never open or print that file. A new key: skill `set-api-key` (`.\studio key`), a window of its own takes it (`studio/key.ps1`). Finished sounds are kept in `cache/`, so only new ones cost credits.
 - Printing Bangla from Python on Windows needs `PYTHONUTF8=1`.
 - The folder of a user may have a Bangla name: `cv2.imread`, `cv2.imwrite` and freetype cannot open such paths, read and write the bytes yourself.
 - `setup.ps1` started from Git Bash finds the tar of Git first, which knows no zip: it calls curl and tar by their full Windows paths.

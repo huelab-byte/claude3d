@@ -161,6 +161,9 @@ def main():
         sys.exit(f"[farm] only {free:.1f} GB free on this disk. Make room first (studio clean <film> removes pictures of finished films).")
     with turns.queue(ROOT / "cache" / "drawing.busy"):                    # several films can be started one after the other: they wait for their turn
         work_through(todo, want, total, film, work, info, a, n, loose, quality, size)
+    dark = sum(f.read_text(encoding="utf-8", errors="replace").count("Shadow buffer full") for f in (work / f"render_{i + 1}.log" for i in range(n)) if f.exists())
+    if dark:                                                              # the shadows that found no room are missing: patches of light come and go on the ground
+        print(f"[farm] {dark} times there was no room for all the shadows: look whether light flickers on the ground (shadow_pool_size in shoot.py)", flush=True)
 
 
 def work_through(todo, want, total, film, work, info, a, n, loose, quality, size):
