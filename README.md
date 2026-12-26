@@ -82,7 +82,7 @@ A video you like can show the way: `/video C:\Videos\sample.mp4 tell it like thi
 **1. Get the project.** [Download the ZIP](https://github.com/huelab-byte/claude3d/archive/refs/heads/main.zip) and unpack it, or clone it:
 
 ```
-git clone https://github.com/huelab-byte/claude3d.git
+git clone --depth 1 https://github.com/huelab-byte/claude3d.git
 ```
 
 **2. Open it.** In the Claude app choose the **Code** tab, below the message box **Local**, then **Open folder...** and the folder in which you see `setup.ps1`.

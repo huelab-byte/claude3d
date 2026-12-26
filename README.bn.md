@@ -47,7 +47,7 @@ https://github.com/user-attachments/assets/40d92a6c-9855-4e7b-bf28-53779d348023
 ## শুরু করবেন যেভাবে
 
 1. **নামান**: ওপরের সবুজ **Code** বাটন, তারপর **Download ZIP**। তারপর রাইট ক্লিক, **Extract All...**
-   Git জানলে: `git clone https://github.com/huelab-byte/claude3d.git`
+   Git জানলে: `git clone --depth 1 https://github.com/huelab-byte/claude3d.git`
 2. **খোলেন**: Claude অ্যাপে **Code** ট্যাব, মেসেজ লেখার ঘরের নিচে **Local**, তারপর **Open folder...**। যে ফোল্ডারের ভেতরে `setup.ps1` ফাইলটা আছে, সেটাই দেখাবেন। Windows অনেক সময় একই নামের একটা ফোল্ডারের ভেতরে আরেকটা বানায়।
 3. **সেটআপ**: লিখেন `/setup`, তারপর পাঠান। Claude নিজেই Blender আর বাকি সব নামায় (প্রায় ৬৫০ এমবি), কম্পিউটারটাও দেখে নেয়। অনুমতি চাইলে হ্যাঁ বলেন।
 4. **গলার চাবি**: Claude `.env.local` ফাইলটা খুলে দেবে, এটা [`.env.example`](.env.example) ফাইলের আপনার নিজের কপি। [elevenlabs.io](https://elevenlabs.io) থেকে (Developers, API Keys) চাবিটা কপি করে `ELEVENLABS_API_KEY=` এর পরে বসিয়ে সেভ করেন। এই চাবি কাউকে দেখাবেন না, চ্যাটেও লিখবেন না।
