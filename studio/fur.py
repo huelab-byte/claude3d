@@ -186,6 +186,8 @@ def atlas_uv(obj, T_of_polys, name="FurUV"):
 def bind(hair, surface, uv, tri, bary):
     """Bind strands (rooted on `tri`/`bary` of the quad mesh) to a deforming surface."""
     M = len(uv)
+    bary = np.clip(bary, 1e-3, None)                                      # a root on the very edge of a face is lost: Blender finds no face there and the hair stays behind in the air
+    bary = bary / bary.sum(1, keepdims=True)
     quad, half = tri % M, tri // M
     pick = np.where(half[:, None] == 0, [[0, 1, 2]], [[0, 2, 3]])
     root_uv = np.einsum("nij,ni->nj", uv[quad[:, None], pick], bary)

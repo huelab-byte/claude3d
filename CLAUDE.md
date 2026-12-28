@@ -21,7 +21,8 @@ Blender (EEVEE) draws, ElevenLabs and Python make the sound, ffmpeg joins them. 
 films/NAME/film.py  -> story.py     plans: speaks the lines, lays every action on a timeline
                     -> cutting.py   cuts: which shot when, in the rhythm of a sample if there is one
                     -> direct.py    in Blender: place, characters, props, effects, cameras  -> work/SCENE.blend
-                       moves.py (actions), moods.py (feelings), speech.py (lips), places.py props.py effects.py light.py (the world)
+                       moves.py (actions), hands.py (hands on the face, never in the head), moods.py (feelings), speech.py (lips),
+                       places.py props.py effects.py light.py (the world)
                        surfaces.py: what things are made of (wood, brick, glaze, clay, bark, straw, peel ...), for props.py and places.py
                     -> farm.py/shoot.py   draw   -> work/frames/
                     -> mix.py       voices, music (eleven.py), effects (foley.py, synth.py)   -> work/sound.wav
@@ -34,7 +35,8 @@ figure.py           the body they all share; people.py (faces, skin, hands), hai
 
 - `work/` belongs to the main format, `work_wide/`, `work_tall/` ... to the others.
 - Every shot has a fingerprint of the story, the characters and the code that draws it. **Changing `studio/direct.py`, `places.py`, `props.py`, `effects.py`, `light.py`, `materials.py`, `surfaces.py`,
-  `smoke.py` or `render.py` makes finished pictures stale**: finish code work first, then draw. The same is true for `moves.py` and `cutting.py` when somebody moves or is framed differently.
+  `smoke.py` or `render.py` makes finished pictures stale**: finish code work first, then draw. The same is true for `moves.py`, `hands.py` and `cutting.py` when somebody moves or is framed differently.
+  One fault in a finished film: draw only its shots again with `make NAME --shots s10 --again`, the other pictures stay. `make` writes the cover anew: keep one made by hand.
 - A change in a story must spare the shots before it. So nothing may depend on the length or the number of a scene: no mean over the whole scene, chance only from a generator of its own
   (`dice` in `cutting.py`, `default_rng(self.seed + n)` in `moves.py`). `.\studio test guides` checks this.
 - One command per film at a time (`films/NAME/.busy` guards it); several films may be started together, their drawing queues by itself.
@@ -55,6 +57,8 @@ figure.py           the body they all share; people.py (faces, skin, hands), hai
   In films the pupils stay on the camera's side when somebody looks far aside (`_seen_eyes` in `direct.py`), otherwise only white is left.
 - Clothes of people are woven cloth with short fibres on it (`materials.cloth`, `wardrobe.nap`); `nap=0` in a garment leaves the fibres out, `nap=2` makes it woolly.
 - `preview.png` and `cast.jpg` are drawn with Cycles, the engine of Gublu's film (`portrait.py`, `.\studio picture name|all`, about ten seconds each). `fast` films leave the finest cloth fibres out: there they would be dark specks.
+- A gesture that belongs to the face gets a line `self.touch(side, w, spot)` besides `self.arm(...)` (spots: `SPOTS` in `hands.py`). The directions of `arm` fit somebody built like a child;
+  with short arms or a big head `hands.py` lays the hand on the spot, makes the arms a little longer for it and keeps every hand out of the head. Noodle's stumps stay down, except when she eats.
 - A new action is a method of `Performer` in `moves.py` plus an entry in `ACTIONS`; a new effect, prop or place a function with the decorator used in its file. `lexicon.py` collects the names.
 
 ## Things that went wrong before
@@ -70,6 +74,8 @@ figure.py           the body they all share; people.py (faces, skin, hands), hai
   `shoot.py` gives them 1024 MB, `farm.py` tells when that is not enough either. Both files are not part of the fingerprint: nothing becomes stale.
 - Somebody who changes places at a cut: every shot has two extra pictures at each end for the motion blur. `_cut` and `_hold` in `direct.py` and `since` in `moves.py` keep the old place out of the new picture.
 - `Performer.eyes()` may only be kept once `settled` is set: before that the ways are not laid out yet and everybody would look at where somebody used to be.
+- Caterpillars on their back had the tail in the floor: `_chain` in `moves.py` lets it sweep round to the front, and the snail goes over sideways. Whoever lies: height from `_bed()`, no number of your own.
+- Speed lines swung with the steps of the runner: they follow `course()` in `effects.py`, the way without the bobbing. Use it for everything that trails behind somebody.
 - Colour borders between big faces look like saw teeth: soft edges or an own mesh.
 - A form of your own (`Shape(lambda P: ...)` in `sdf.py`) needs honest `lo` and `hi`: `join` and `cut` skip points far from that box, so with a wrong one parts disappear.
 - Mouths: the back of the skin is painted as the inside of the mouth (`materials.mouth_inside`). Look at a new face with `.\studio poses name faces` before using it in close-ups.

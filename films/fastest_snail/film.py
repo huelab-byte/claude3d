@@ -90,7 +90,7 @@ with film.scene("garden", light="morning", music="funny", name="race"):
             film.music("funny")
             film.shot("full", [bruno, grit, (FINISH, -0.4, 1.9)], angle=-8)
             film.wait(0.98)
-            film.cover(pos="bottom")                                      # a snail in the air and FINISH to read: this is the picture for the cover
+            film.cover("THE *FASTEST*|SNAIL", pos="top", after=0.11)      # a snail in the air and FINISH to read; the words in the sky, on nobody
             film.wait(0.62)
 
     # 7. silence, and two open mouths
@@ -103,7 +103,8 @@ with film.scene("garden", light="morning", music="funny", name="race"):
     film.wait(0.6)
     film.shot("medium", [bruno, grit], angle=14)
     with film.together():
-        bruno.do("gasp")
+        bruno.do("peek", side="R", sec=1.2)                               # leans back, wide-eyed
+        film.sfx("gasp")
         grit.do("gasp", after=0.1)
         bruno.look("camera", after=0.65)
         grit.look("camera", after=0.75)
@@ -131,7 +132,7 @@ with film.scene("garden", light="morning", music="funny", name="race"):
     grit.look(noodle).feel("afraid")
     noodle.do("sneeze", sec=1.9, wait=False)
     film.wait(1.25)
-    film.effect("puff", at=(FINISH + 0.5, -0.7, 0.45), size=0.7)
+    film.effect("splat", at=(FINISH + 0.45, -0.7, 0.45), size=0.55)       # a thin spray this time: a poof would hide Grit, who stands behind it
     noodle.fly(to=(START, -0.4), height=1.6, sec=1.0, wait=False)
     film.wait(0.5)
     bruno.look("camera").feel("confused")

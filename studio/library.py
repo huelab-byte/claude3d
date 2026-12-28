@@ -58,7 +58,9 @@ def save(kind, name, coll, **meta):
     bpy.ops.wm.save_as_mainfile(filepath=str(path), compress=True)
     info = dict(name=name, kind=kind, collection=coll.name, file=path.name,
                 updated=datetime.date.today().isoformat(), **meta)
-    (d / "asset.json").write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")
+    f, new = d / "asset.json", json.dumps(info, ensure_ascii=False, indent=2)
+    if not f.exists() or json.loads(f.read_text(encoding="utf-8")) | {"updated": 0} != json.loads(new) | {"updated": 0}:
+        f.write_text(new, encoding="utf-8")                               # modelled again and nothing new: the file stays as it is, so that a later `git pull` goes through
     log(f"saved asset {kind}/{name} ({path.stat().st_size / 1e6:.1f} MB)")
     return path
 

@@ -5,7 +5,7 @@ is held open and locked; Windows lets go of it by itself when the program ends, 
 left locked.
 
     with turns.only(work / ".busy", "This film"):  ...              somebody else has it: say so and stop
-    with turns.queue(ROOT / "cache" / "drawing.busy", "film"): ...  somebody else has it: wait for our turn
+    with turns.queue(ROOT / "cache" / "drawing.busy"): ...          somebody else has it: wait for our turn
 """
 import contextlib
 import os
@@ -85,11 +85,11 @@ def only(path, what):
 
 
 @contextlib.contextmanager
-def queue(path, what="film", wait=True):
+def queue(path, what="film is being drawn", wait=True):
     f, told = _grab(path), False
     while f is None and wait:
         if not told:
-            print(f"Another {what} is being drawn right now. This one starts by itself when that is done.", flush=True)
+            print(f"Another {what} right now. This one starts by itself when that is done.", flush=True)
             told = True
         time.sleep(3)
         f = _grab(path)

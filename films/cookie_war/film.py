@@ -29,6 +29,7 @@ with film.scene("kitchen", light="morning", music="playful"):
         ziggy.run(to=cookie)
         plop.run(to=cookie)
     film.shot("two", [ziggy, plop], move="shake", angle=4)
+    film.cover(pos="top", after=1.68)                                     # nose to nose, the cookie between them; the words above, on nobody
     film.brawl(ziggy, plop, sec=2.0)
     # 3. somebody slow was faster
     noodle.place(2.1, -1.5, face="left")
@@ -47,7 +48,9 @@ with film.scene("kitchen", light="morning", music="playful"):
     film.shot("full", [ziggy, plop], angle=-6)
     with film.together():
         ziggy.do("faint")
-        plop.do("faint", after=0.2)
+        with film.track():                                               # first his eyes, then all of him
+            plop.do("dizzy", sec=0.64, after=0.2).feel("sleep")
+            plop.do("fall", sec=0.96)
     film.shot("close", noodle)
     noodle.look("camera").feel("sly").voice("giggle")
 film.run()

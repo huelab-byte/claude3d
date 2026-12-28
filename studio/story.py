@@ -940,7 +940,7 @@ class Story:
         h.update(text.encode())
         for r in sorted({e["who"].asset for e in sc.events if isinstance(e.get("who"), Role)}):
             h.update(f"{r}{(ROOT / 'assets' / 'characters' / r / (r + '.blend')).stat().st_mtime}".encode())
-        for f in ("direct", "moves", "moods", "actor", "anim", "motion", "places", "props", "surfaces", "effects", "light", "materials", "render"):
+        for f in ("direct", "moves", "hands", "moods", "actor", "anim", "motion", "places", "props", "surfaces", "effects", "light", "materials", "render"):
             p = ROOT / "studio" / f"{f}.py"
             h.update(p.read_bytes() if p.exists() else b"")
         return h.hexdigest()[:16]

@@ -43,6 +43,8 @@ def code():
     """Every file can be read by Python."""
     wrong = []
     for f in [*ROOT.glob("studio/**/*.py"), *ROOT.glob("assets/*/*/build.py"), *ROOT.glob("films/*/*.py")]:
+        if f.parent.name == "_guide":                                     # comes and goes while the group "guides" is at work
+            continue
         try:
             py_compile.compile(str(f), cfile=str(ROOT / "cache" / "check.pyc"), doraise=True)
         except py_compile.PyCompileError as e:
@@ -165,7 +167,7 @@ def video():
     """One short story all the way to a finished small video, twice (the second time nothing may be drawn again)."""
     d = ROOT / "films" / "_test"
     work = d / "work"
-    if not (work / "shots.json").exists():
+    if not (work / "shots.json").exists() or not any(work.glob("*.blend")):
         run(PY, "studio/cli.py", "board", "_test", "--mute")
     shutil.rmtree(work / "frames", ignore_errors=True)
     c, out = run(PY, "studio/farm.py", d, "--size", "320x180", "--samples", 4)
@@ -246,19 +248,33 @@ def guides():
 
 
 GROUPS = dict(code=code, words=words, library=library, plan=plan, guides=guides, draw=draw, video=video, sound=sound, study=study)
+SAME = {"video": "draw"}                                                  # both work in films/_test*
+
+
+def tidy():
+    """The scenes of the test stories are 2 GB together and built again by every test: none stays on the disk."""
+    for f in ROOT.glob("films/_test*/work/*.blend"):
+        try:
+            f.unlink()
+        except OSError:                                                   # open in Blender: it goes after the next test
+            pass
 
 
 def main():
+    from studio import turns
     want = sys.argv[1:] or list(GROUPS)
     t0 = time.time()
     for g in want:
         if g not in GROUPS:
             sys.exit(f"Groups: {', '.join(GROUPS)}")
         print(f"\n{g}: {GROUPS[g].__doc__.splitlines()[0]}", flush=True)
-        try:
-            GROUPS[g]()
+        try:                                                              # the same group in another window works in the same folders: one after the other
+            with turns.queue(ROOT / "cache" / f"test_{SAME.get(g, g)}.busy", "test of this kind is running"):
+                GROUPS[g]()
         except Exception as e:                                            # noqa: BLE001
             say(False, g, f"{type(e).__name__}: {e}")
+    if {"draw", "video"} & set(want):                                         # only who built scenes: another test may be at work with them
+        tidy()
     print(f"\n{'Everything works.' if not bad else str(len(bad)) + ' thing(s) do not work: ' + ', '.join(bad)}   ({time.time() - t0:.0f} s)")
     sys.exit(1 if bad else 0)
 

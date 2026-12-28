@@ -30,6 +30,7 @@ class Actor:
         self.arm = self.obj["rig"]
         self.rig = Rig(self.arm)
         self.mouth = [o for o in coll.all_objects if o.type == "MESH" and o.data.shape_keys]
+        self._skull = self._paws = None
         self.brow_home = {}
         for s in "LR":
             b = self.obj.get(f"brow.{s}")
@@ -128,6 +129,22 @@ class Actor:
         return loc, R
 
     # ------------------------------------------------------------ helpers
+    @property
+    def skull(self):
+        """The outside of the head (hands.py), measured when somebody asks for it the first time."""
+        if self._skull is None:
+            from .hands import Skull
+            self._skull = Skull(self)
+        return self._skull
+
+    @property
+    def paws(self):
+        """The shape of both hands (hands.py), measured like the skull."""
+        if self._paws is None:
+            from .hands import Paw
+            self._paws = {s: Paw(self, s) for s in "LR"}
+        return self._paws
+
     @staticmethod
     def _pair(v, F):
         v = np.asarray(v, float)

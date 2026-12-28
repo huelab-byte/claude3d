@@ -1218,22 +1218,62 @@ def _glow(fx, s, c, g, power=1.0, light=0.35):
         fx.lamp(c, lambda u, t: (fx.at(t) + [0, -0.3 * s, 0], 60 * light * s * s * k_(u)), 0.3)
 
 
+def course(at, t, wide=0.25):
+    """Something that runs or flies: where it is at the moments t, which way it goes, how fast compared with its usual speed, how fast it turns (degrees a second): (F,3), (F,3),
+    (F,), (F,). The bobbing of its steps is left out: everything between t - wide and t + wide counts, but nothing from before or after a sudden change of place, and the further
+    something lies off the way (a hop after the run) the less it counts. Whoever stops keeps the last direction, and nearly level is level."""
+    k = np.arange(-12, 13)
+    h = k * wide / 12
+    P = at((t[:, None] + h).ravel()).reshape(len(t), len(k), 3)
+    step = np.linalg.norm(np.diff(P, axis=1), axis=2)
+    leap = step > np.maximum(0.25, 4 * np.median(step, axis=1, keepdims=True))
+    ok = np.ones(P.shape[:2])
+    ok[:, 13:] = 1 - np.maximum.accumulate(leap[:, 12:], axis=1)
+    ok[:, :12] = 1 - np.maximum.accumulate(leap[:, 11::-1], axis=1)[:, ::-1]
+    w0 = w = ok * (1 + np.cos(np.pi * k / 13))
+    for _ in range(6):                                                    # a straight line through the moments around t
+        w = w / w.sum(1, keepdims=True)
+        mt, mp = (w * h).sum(1), np.einsum("fk,fki->fi", w, P)
+        d = h - mt[:, None]
+        v = np.einsum("fk,fki->fi", w * d, P) / np.maximum((w * d ** 2).sum(1), 1e-9)[:, None]
+        p = mp - v * mt[:, None]
+        off = np.linalg.norm(P - p[:, None] - v[:, None] * h[:, None], axis=2)
+        mid = np.nanmedian(np.where(ok > 0, off, np.nan), axis=1, keepdims=True)
+        w = w0 / (1 + (off / np.maximum(0.04, 1.5 * mid)) ** 2) ** 2
+    fast, still = np.linalg.norm(v, axis=1), np.tile([1.0, 0.0, 0.0], (len(t), 1))
+    if fast.max() < 0.3:
+        return p, still, 0 * fast, 0 * fast
+    fast = fast / np.percentile(fast[fast > 0.3], 60)
+    go = np.nonzero(fast > 0.45)[0]
+    if not len(go):
+        return p, still, fast, 0 * fast
+    v = v[go[np.maximum(np.searchsorted(go, np.arange(len(t)), side="right") - 1, 0)]]
+    d = unit(v)
+    spin = np.r_[0, np.degrees(np.arccos(np.clip((d[1:] * d[:-1]).sum(1), -1, 1))) / np.diff(t)]
+    v[:, 2] *= smoothstep(0.15, 0.45, np.abs(v[:, 2]) / np.maximum(np.linalg.norm(v[:, :2], axis=1), 1e-9))
+    return p, unit(v), fast, spin
+
+
 @effect("speedlines", "lines that streak past something fast (at = a function of time, or to = where it goes)", 1.2, "#ffffff")
 def _speedlines(fx, s, c, g, n=22, radius=0.75, length=1.5):
-    def way(t):
-        if fx.to is not None:
-            return unit(fx.to(t) - fx.at(t) + 1e-9)
-        d = fx.at(t + 0.03) - fx.at(t - 0.03)
-        return np.where(np.linalg.norm(d, axis=1, keepdims=True) > 1e-4, unit(d + 1e-9), [[1.0, 0.0, 0.0]])
+    T = np.arange(fx.t0 - 0.125, fx.t0 + fx.seconds + 0.126, 1 / 48)      # the whole way is looked at once, so that a shot in the middle of it knows the last direction too
+    place, turn, fast, spin = course(fx.at, T)
+    if fx.to is not None:
+        turn = unit(fx.to(T) - place + 1e-9)
+    see = np.ones(len(T))
+    if fx.to is None and fast.any():                                      # no lines at somebody who has stopped or turns on the spot
+        near = lambda x, n, how: how(np.lib.stride_tricks.sliding_window_view(np.pad(x, n, "edge"), 2 * n + 1), axis=1)
+        see = near(smoothstep(0.35, 0.65, fast) * (1 - smoothstep(250, 600, near(spin, 4, np.max))), 2, np.mean)
+    along = lambda V, t: np.stack([np.interp(t, T, V[:, k]) for k in range(3)], -1)
     for i in range(n):
         a, ph, r, q, sp = i * 2.4, g.random(), radius * g.uniform(0.65, 1.35), g.uniform(0.6, 1.2), g.uniform(2.2, 3.4)
 
         def fn(u, t, a=a, ph=ph, r=r, q=q, sp=sp):
-            d = way(t)
+            d = unit(along(turn, t))
             R = aim(d)
             v = np.mod(ph + u * sp, 1.0)
-            p = fx.at(t) + s * r * (R[:, :, 0] * np.cos(a) + R[:, :, 1] * np.sin(a)) + d * (s * length * (0.9 - 1.9 * v))[:, None]
-            k = env(v, 0.25, 0.6) * env(u / fx.seconds, 0.12, 0.85)
+            p = along(place, t) + s * r * (R[:, :, 0] * np.cos(a) + R[:, :, 1] * np.sin(a)) + d * (s * length * (0.9 - 1.9 * v))[:, None]
+            k = env(v, 0.25, 0.6) * env(u / fx.seconds, 0.12, 0.85) * np.interp(t, T, see)
             return p, R, np.stack([s * q * 0.28 * k] * 2 + [s * q * 0.48 * length * k], 1)
         fx.add(dart(c, 2.2), fn)
 

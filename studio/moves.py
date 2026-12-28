@@ -14,6 +14,7 @@ Directions of arms are (out, forward, up); angles are degrees.
 """
 import numpy as np
 
+from . import hands
 from .anim import EASE, drift, keys, pulse, rot_xyz, spring, wobble
 from .moods import mood
 from .motion import squash, stack
@@ -103,9 +104,11 @@ class Performer:
         self.free = {s: z.copy() for s in "LR"}                          # how busy an arm is with something that matters
         self.moods, self.gaze, self.steps, self.lines, self.marks = [], [], [], [], []
         self.face, self.blinks, self.shut = {}, [], []
+        self.touches, self.long = [], {s: z.copy() for s in "LR"}         # gestures that belong to a spot on the head; how much longer than at rest an arm is for them
         self.seated = z.copy()
         self.wheel = z.copy()
         self.phase, self.going = z.copy(), z.copy()                       # crawling: where the wave is, how much it moves
+        self._low = None                                                  # see _bed
         self.since = -9.0                                                 # the last change of place: no turn or start of a walk reaches back over it
         self.settled = False                                              # True once every way and action is laid out: from then on the eyes are where they are
 
@@ -144,6 +147,33 @@ class Performer:
     def mark(self, name, t, **kw):
         """A moment that wants a sound."""
         self.marks.append(dict(name=name, t=float(t), **kw))
+
+    def _bed(self, usual=0.15):
+        """How far the feet are above the ground when somebody lies on the back. A crawler is measured: his head has to touch the ground, and a snail lies on the side."""
+        if self.kind != "crawl":
+            return (0.29 if self.kind in ("hop", "float") else usual) * self.H
+        if self._low is None:
+            me = self.actor.obj["body"].data
+            V = np.empty(3 * len(me.vertices))
+            me.vertices.foreach_get("co", V)
+            x, y, z = V.reshape(-1, 3).T
+            c, s = np.cos(np.radians(84)), np.sin(np.radians(84))
+            low = c * z - s * np.abs(x) if self.gait == "glide" else (c * z - s * y)[z > 2.2 * self.rest["seg1"][2, 3]]
+            self._low = 0.01 * self.H - float(low.min())
+        return self._low
+
+    def _side(self, yaw):
+        """The side of a crawler that is nearer to the audience: -1 his left, +1 his right."""
+        y = float(np.sin(np.radians(yaw)))
+        return float(np.sign(y)) if abs(y) > 0.12 else 1.0 if self.seed % 2 else -1.0
+
+    def _over(self):
+        """_side at every moment while a crawler is on his back: the tail comes round there. It stays the same until he is up again."""
+        down, out = self.g("tilt") < -0.5, np.ones(self.F)
+        for a in np.nonzero(down & ~np.r_[False, down[:-1]])[0]:
+            b = a + int(np.argmin(np.r_[down[a:], False]))
+            out[a:b + 24] = self._side(self.yaw[min(a + 6, b - 1)])
+        return out
 
     # ------------------------------------------------------------ feelings
     def feel(self, t, name, much=1.0):
@@ -243,11 +273,14 @@ class Performer:
         p, q, c = self.xy[self.at(t0)].copy(), np.asarray(to, float), t0 + 0.8 * T
         d = q - p
         f = -d / max(float(np.hypot(*d)), 1e-6)                           # the face stays where the blow came from
-        self.turn(t0 - 0.05, float(np.degrees(np.arctan2(f[0], -f[1]))), 0.15, step=False)
+        yaw = float(np.degrees(np.arctan2(f[0], -f[1])))
+        self.turn(t0 - 0.05, yaw, 0.15, step=False)
+        if self.gait == "glide":                                          # a snail goes over sideways, see _pose
+            f = self._side(yaw) * np.array([-f[1], f[0]])
         u = np.clip((t - t0) / (c - t0), 0, 1)
         down = keys(t, (c, 1), (t1 + 0.6, 1), (t1 + 1.3, 0, "smooth"))
         tilt = np.where(t < c, -(84 + 360 * turns) * u, -84 * down)
-        a, mid, low = np.radians(tilt), 0.5 * H, (0.29 if self.kind in ("crawl", "hop", "float") else 0.15) * H
+        a, mid, low = np.radians(tilt), 0.5 * H, self._bed()
         go = keys(t, (t0, 0), (c, 0.86, "lin"), (t1, 1, "out"))[:, None]
         belly = p + (q - f * np.sin(np.radians(84)) * mid * z - p) * go   # it turns about the belly, not about the feet
         air = (t >= t0) & (t < t1)
@@ -416,7 +449,7 @@ class Performer:
         """Lie down on the back."""
         w = keys(self.t, (t0, 0), (t0 + sec, 1, "smooth"), (max(t1 - sec, t0 + sec), 1), (max(t1, t0 + 2 * sec), 0)) if t1 is not None else ss(t0, t0 + sec, self.t)
         self.add("tilt", -86 * w)
-        self.add("lift", (0.29 if self.kind in ("crawl", "hop", "float") else 0.17) * self.H * w)
+        self.add("lift", self._bed(0.17) * w)
         for s in "LR":
             self.arm(s, 0.9 * w, (0.55, 0.05, -0.83), (0.35, 0.2, -0.9), 0, "relaxed", busy=False)
         self.seated = np.maximum(self.seated, w)
@@ -570,7 +603,10 @@ class Performer:
         """Body channels without gaze, ears and hair."""
         F, H, g = self.F, self.H, self.g
         z = self.ground(self.xy[:, 0], self.xy[:, 1]) / self.size + g("lift")
-        pose = {"root": dict(loc=stack(self.xy[:, 0] / self.size, self.xy[:, 1] / self.size, z), rot=stack(g("tilt"), g("bank"), self.yaw))}
+        tilt, bank = g("tilt"), g("bank")
+        if self.gait == "glide":                                          # with a house on the back nobody falls on the back
+            tilt, bank = np.maximum(tilt, 0), bank + self._over() * np.minimum(tilt, 0)
+        pose = {"root": dict(loc=stack(self.xy[:, 0] / self.size, self.xy[:, 1] / self.size, z), rot=stack(tilt, bank, self.yaw))}
         if self.kind == "quad":
             pose["body"] = dict(loc=stack(0, 0, g("bob")), rot=stack(g("bend"), g("roll"), 0))
             pose["neck"] = dict(rot=stack(0.35 * g("hp"), 0.4 * g("hr"), 0.4 * g("hy")))
@@ -595,8 +631,9 @@ class Performer:
             tw = -k * self.palm[s]
             curl = 0.15 if self.info.get("wings") and self.info.get("figure") == "animal" else 1.0     # flippers and wings have no fingers to bend
             pose[f"arm.{s}"] = dict(R=RA, loc=stack(0, 0, g("shrug") * H))
-            pose[f"fore.{s}"] = dict(R=RF @ about(fo, 0.35 * tw))
-            pose[f"hand.{s}"] = dict(R=about(ha, 0.65 * tw) @ about(np.cross(ha, (0, 0, 1)), curl * g("wrist" + s)))
+            e, h = (np.linalg.norm(self.rest[f"{b}.{s}"][:3, 3] - self.rest[f"{a}.{s}"][:3, 3]) for a, b in (("arm", "fore"), ("fore", "hand")))
+            pose[f"fore.{s}"] = dict(R=RF @ about(fo, 0.35 * tw), loc=(self.long[s] * e)[:, None] * up)
+            pose[f"hand.{s}"] = dict(R=about(ha, 0.65 * tw) @ about(np.cross(ha, (0, 0, 1)), curl * g("wrist" + s)), loc=(self.long[s] * h)[:, None] * fo)
             if f"ix1.{s}" in self.rest:
                 d1, d2 = unit(self.rest[f"ix1.{s}"][:3, 1]), unit(self.rest[f"ix2.{s}"][:3, 1])
                 hinge = unit(np.cross(d1, d2))
@@ -614,6 +651,7 @@ class Performer:
         self._speak()
         pose = self._pose()
         self._gaze(pose)
+        hands.off(self)
         pose = self._pose()
         # eyes
         look = np.zeros((F, 2))
@@ -704,6 +742,12 @@ class Performer:
         self.add("hy", hy * k * 0.88)
         self.add("cy", hy * k * 0.12)
         self.add("hp", -hp * k)
+
+    def touch(self, side, w, spot, palm=None, dx=0.0, off=0.0, near=1.8, must=False):
+        """This gesture belongs to a spot on the head (hands.SPOTS). The directions given to arm() lead there for somebody built like a child. Where they end inside the head (short arms,
+        big head) or farther than `near` from the spot, hands.py lays the hand on it. palm: "in" on the skin, "out" its back on it, None as arm() says; dx: aside, off: that far in front
+        of the skin; near, dx and off in hands. must: even the stumps of a snail get there."""
+        self.touches.append(dict(side=side, w=np.broadcast_to(np.asarray(w, float), (self.F,)), spot=spot, palm=palm, dx=dx, off=off, near=near, must=must))
 
     def _loose(self, pose):
         """Ears, tails, hair and bags trail behind the body, hang down and swing."""
@@ -803,6 +847,12 @@ class Performer:
             Z[:, i] += 0.13 * H * k * self.going * np.clip(np.sin(2 * np.pi * self.phase - 1.35 * (i + 1)), 0, None) ** 1.4 * (1 - 0.35 * (i == n - 1))
             Z[:, i] += 0.004 * H * np.sin(2 * np.pi * 0.35 * t - i * 0.8)
         beat = 2 * np.pi * np.cumsum((0.35 + 1.5 * glad) * np.gradient(t))
+        tilt = self.g("tilt")
+        lying = ss(0, 84, -tilt) if (tilt < -0.5).any() else None
+        if lying is not None:                                             # where the tail begins when the front tips over
+            side, a0 = self._over(), np.radians(np.clip(tilt, -84, 0))
+            high = [self.rest[f"seg{i + 1}"][2, 3] for i in range(n)]
+            tip, T, last = stack(0, -np.sin(a0) * high[0]), rot_xyz(stack(np.clip(tilt, -84, 0), 0, 0)).transpose(0, 2, 1), np.zeros((F, 2))
         for i in range(n):
             w = (i + 1) / n
             sway = (2.5 * lively + 9 * glad) * w ** 2 * np.sin(beat - i * 0.9) * (1 - 0.7 * self.going)
@@ -813,6 +863,24 @@ class Performer:
             hi, lo = Z[:, min(i + 1, n - 1)], Z[:, i - 1] if i else np.zeros(F)
             slope = np.degrees(np.arctan2(hi - lo, gap[i] * (2 if i < n - 1 else 1)))
             pose[f"seg{i + 1}"] = dict(loc=stack(x, y - ys[i], Z[:, i]), rot=stack(slope * 0.8, 0, wrap(yaw) + sway))
+            if lying is None:
+                continue
+            if self.gait == "glide":                                      # on the side: whatever was bent would stick out of the ground or into it
+                pose[f"seg{i + 1}"] = {k: v * (1 - lying)[:, None] for k, v in pose[f"seg{i + 1}"].items()}
+                continue
+            # On the back: the front comes down where the tail was, so the tail sweeps round past the audience, rolls over on the way and lies there in a curve, feet up.
+            # It never goes through the ground. w = 0 is exactly the tail of somebody who stands, so nothing jumps when he falls or gets up.
+            w = np.clip(spring(lying, freq=3.4 - 1.1 * i / n, damp=0.52), 0, 1.15)
+            q = np.clip(w, 0, 1)
+            on, last = stack(x, y) - last, stack(x, y)
+            h = np.degrees(np.arctan2(-on[:, 0], on[:, 1])) * (1 - q) + side * (140 - 18 * i) * w
+            tip = tip + (np.linalg.norm(on, axis=1) * (1 - q) + gap[i] * q)[:, None] * stack(-np.sin(np.radians(h)), np.cos(np.radians(h)))
+            there = A + stack(tip[:, 0] * np.cos(a) - tip[:, 1] * np.sin(a), tip[:, 0] * np.sin(a) + tip[:, 1] * np.cos(a))
+            floor = (self.ground(there[:, 0] * self.size, there[:, 1] * self.size) - z0) / self.size - self._bed() * np.clip(-tilt / 84, 0, 1)
+            up = high[i] + Z[:, i] * (1 - q) + floor * q + 0.10 * H * (i + 1) / n * 4 * q * (1 - q)
+            rest = np.array([0, ys[i], high[i]])
+            pose[f"seg{i + 1}"] = dict(loc=np.einsum("fij,fj->fi", T, np.column_stack([tip, up])) - rest,
+                                       R=T @ rot_xyz(stack(slope * 0.8 * (1 - q), -side * 180 * w, (wrap(yaw) + sway) * (1 - q) + side * (140 - 18 * i) * w)))
 
     def _flaps(self, pose):
         """Wings on bones of their own: a blur in the air, folded back on the ground."""
@@ -943,6 +1011,7 @@ class Performer:
         w = self.env(a, b, 0.35, 0.4, False)
         o = "R" if s == "L" else "L"
         self.arm(s, w, (0.22, 0.62, -0.62), (-0.42, 0.42, 0.86), 20, (0.35, 0.8, 0.5))
+        self.touch(s, w, "chin")
         self.arm(o, w, (0.36, 0.42, -0.82), (-0.86, 0.48, 0.06), 0, "relaxed")
         self.add("hr", (7 if s == "L" else -7) * w)
         self.add("hp", -3 * w)
@@ -950,6 +1019,7 @@ class Performer:
     def _facepalm(self, a, b, s, tg, p):
         w = self.env(a, b, 0.22, 0.35)
         self.arm(s, w, (0.34, 0.72, 0.02), (-0.58, 0.16, 0.84), -40, "open")
+        self.touch(s, w, "brow", "in", near=1.3)
         self.add("hp", 15 * w)
         self.add("hy", (-6 if s == "L" else 6) * w + 3 * np.sin(2 * np.pi * 1.6 * (self.t - a)) * w)
         self.shut.append((a + 0.15, b - 0.35))
@@ -976,6 +1046,7 @@ class Performer:
     def _salaam(self, a, b, s, tg, p):
         w = self.env(a, b, 0.28, 0.35)
         self.arm("R", w, (0.52, 0.62, 0.02), (-0.52, 0.06, 0.92), 30, "flat")
+        self.touch("R", w, "temple")
         self.add("bend", 9 * w)
         self.add("hp", 6 * w)
 
@@ -1054,7 +1125,7 @@ class Performer:
         t, T = self.t, b - a
         k = keys(t, (a, 0), (a + 0.10 * T, -0.06), (a + 0.40 * T, 1, "in"), (a + 0.52 * T, 0.93), (a + 0.64 * T, 1), (b + 0.6, 1), (b + 1.3, 0, "smooth"))
         self.add("tilt", -84 * k)
-        self.add("lift", (0.29 if self.kind in ("crawl", "hop", "float") else 0.15) * self.H * k + 0.05 * self.H * pulse(t, a + 0.2 * T, 0.2 * T, 0.2 * T))
+        self.add("lift", self._bed() * k + 0.05 * self.H * pulse(t, a + 0.2 * T, 0.2 * T, 0.2 * T))
         fly = self.env(a, a + 0.6 * T, 0.12, 0.3)
         self.arm("LR", fly, (0.75, 0.35, 0.55), (0.5, 0.4, 0.8), 0, "open")
         for x in "LR":
@@ -1066,6 +1137,7 @@ class Performer:
     def _faint(self, a, b, s, tg, p):
         w = self.env(a, a + 0.6 * (b - a), 0.2, 0.2)
         self.arm(s, w, (0.40, 0.66, 0.15), (-0.55, 0.05, 0.86), -30, "relaxed")
+        self.touch(s, w, "brow", "out", near=1.3)
         self._fall(a + 0.40 * (b - a), b, s, tg, p)
         self.shut.append((a + 0.35 * (b - a), b + 0.6))
 
@@ -1103,6 +1175,7 @@ class Performer:
         q = np.abs(np.sin(2 * np.pi * 1.5 * (self.t - a)))
         rub = np.sin(2 * np.pi * 2.2 * (self.t - a))
         self.arm("LR", w, (0.44, 0.66, -0.20), stack(-0.50 + 0.08 * rub, 0.16, 0.86), -30, "fist")
+        self.touch("LR", w, "eyes", "in", 0.16 * rub, near=0.7)
         self.add("hp", (8 - 5 * q) * w)
         self.add("cp", (6 - 7 * q) * w)
         self.add("shrug", 0.022 * q * w)
@@ -1127,7 +1200,9 @@ class Performer:
         self.add("lift", 0.04 * self.H * pulse(t, a + 0.68 * T, 0.06, 0.15))
         self.mouth(open=0.8 * back, puff=0.6 * go, lids=-0.7 * back)
         self.shut.append((a + 0.58 * T, a + 0.85 * T))
-        self.arm(s, self.env(a + 0.2 * T, b, 0.2, 0.25), (0.32, 0.72, -0.30), (-0.60, 0.20, 0.78), 0, "fist")
+        w = self.env(a + 0.50 * T, b, 0.15 * T, 0.25)                     # the hand comes when the mouth shuts, not into the open mouth
+        self.arm(s, w, (0.32, 0.72, -0.30), (-0.60, 0.20, 0.78), 0, "fist")
+        self.touch(s, w, "mouth", "in", off=0.15)
         self.mark("sneeze", a + 0.62 * T)
 
     def _stomp(self, a, b, s, tg, p):
@@ -1228,6 +1303,7 @@ class Performer:
         n = max(2, round((b - a) / 0.6))
         q = 0.5 - 0.5 * np.cos(2 * np.pi * n * np.clip((self.t - a) / (b - a), 0, 1))
         self.arm(s, w, stack(0.30, 0.62, -0.52 + 0.1 * q), stack(-0.46, 0.55 - 0.30 * q, 0.40 + 0.40 * q), 20, "hold")
+        self.touch(s, w * q, "mouth", "in", off=0.35, must=True)
         ch = np.abs(np.sin(2 * np.pi * 2.6 * (self.t - a))) * w
         self.mouth(open=0.45 * ch, puff=0.55 * w, press=0.2 * w)
         for i in range(n):
@@ -1236,6 +1312,7 @@ class Performer:
     def _drink(self, a, b, s, tg, p):
         w = self.env(a, b, 0.35, 0.35, False)
         self.arm(s, w, (0.42, 0.66, -0.18), (-0.52, 0.32, 0.72), 10, "hold")
+        self.touch(s, w, "mouth", "in", off=0.35, must=True)
         self.add("hp", -16 * w)
         self.mouth(ooh=0.4 * w)
         self.mark("gulp", a + 0.5)
@@ -1252,6 +1329,7 @@ class Performer:
         self._look_around(a, b, s, tg, p)
         w = self.env(a, b)
         self.arm(s, w, (0.46, 0.60, 0.10), (-0.55, 0.12, 0.82), 0, "flat")
+        self.touch(s, w, "temple")
 
     def _hug(self, a, b, s, tg, p):
         w = self.env(a, b, 0.35, 0.35)
@@ -1263,6 +1341,7 @@ class Performer:
     def _whisper(self, a, b, s, tg, p):
         w = self.env(a, b, 0.3, 0.3)
         self.arm(s, w, (0.40, 0.66, -0.12), (-0.42, 0.42, 0.80), 70, "flat")
+        self.touch(s, w, "jaw")
         self.add("bend", 9 * w)
         self.add("hy", (8 if s == "L" else -8) * w)
 
@@ -1270,6 +1349,7 @@ class Performer:
         w = self.env(a, b, 0.3, 0.3)
         q = np.sin(2 * np.pi * 4.2 * self.t)
         self.arm(s, w, (0.82, 0.20, 0.42), stack(-0.58, -0.02, 0.80 + 0.10 * q), 0, (0.4, 0.4, 0.3))
+        self.touch(s, w, "crown", "in", 0.10 * q)
         self.add("hr", (9 if s == "L" else -9) * w)
 
     def _reach(self, a, b, s, tg, p):
@@ -1389,6 +1469,7 @@ class Performer:
     def _gasp(self, a, b, s, tg, p):
         w = self.env(a, b, 0.10, 0.4)
         self.arm("LR", w, (0.40, 0.66, -0.30), (-0.46, 0.34, 0.82), 0, "open")
+        self.touch("LR", w, "cheek", "in", near=0.9)
         self.add("cp", -7 * w)
         self.mouth(open=0.55 * w, lids=0.25 * w, brow=0.5 * w)
         self.mark("gasp", a)
@@ -1406,6 +1487,7 @@ class Performer:
     def _cover_eyes(self, a, b, s, tg, p):
         w = self.env(a, b, 0.2, 0.35)
         self.arm("LR", w, (0.44, 0.70, -0.08), (-0.52, 0.14, 0.86), -60, "flat")
+        self.touch("LR", w, "eyes", "in", near=0.6)
         self.add("hp", 10 * w)
         self.add("bob", -0.05 * self.H * w)
         self.shut.append((a + 0.12, b - 0.25))
@@ -1413,11 +1495,13 @@ class Performer:
     def _cover_mouth(self, a, b, s, tg, p):
         w = self.env(a, b, 0.2, 0.35)
         self.arm("LR", w, (0.36, 0.70, -0.42), (-0.50, 0.42, 0.72), -40, "flat")
+        self.touch("LR", w, "mouth", "in", 0.12, near=0.9)
         self.add("shrug", 0.02 * w)
 
     def _listen(self, a, b, s, tg, p):
         w = self.env(a, b, 0.25, 0.3)
         self.arm(s, w, (0.86, 0.22, 0.20), (-0.36, 0.10, 0.90), 80, "flat")
+        self.touch(s, w, "ear")
         k = 1 if s == "L" else -1
         self.add("hr", k * 10 * w)
         self.add("hy", -k * 14 * w)
@@ -1436,6 +1520,7 @@ class Performer:
         w = self.env(a, b, 0.3, 0.35)
         q = np.sin(2 * np.pi * 0.8 * (self.t - a))
         self.arm(s, w, (0.26, 0.62, -0.62), (-0.38, 0.40, 0.80), 0, "fist")
+        self.touch(s, w, "chin", off=0.45)
         self.arm("R" if s == "L" else "L", w, stack(0.70, 0.30, -0.25 + 0.3 * q), stack(0.72, 0.42, 0.25 + 0.4 * q), 80, "open")
         self.add("roll", 5 * q * w)
         self.add("cr", -5 * q * w)
@@ -1451,6 +1536,7 @@ class Performer:
     def _yawn(self, a, b, s, tg, p):
         w = self.env(a, b, 0.6, 0.5, False)
         self.arm(s, w, (0.40, 0.68, -0.25), (-0.46, 0.34, 0.80), 0, "flat")
+        self.touch(s, w, "mouth", "in", off=0.10)
         self.add("hp", -11 * w)
         self.mouth(wide_open=0.9 * w, lids=-0.7 * w, brow=0.3 * w)
         self.mark("yawn", a + 0.2)
@@ -1500,6 +1586,7 @@ class Performer:
     def _call(self, a, b, s, tg, p):
         w = self.env(a, b, 0.3, 0.3)
         self.arm(s, w, (0.66, 0.42, -0.30), (-0.46, 0.05, 0.88), 0, "hold")
+        self.touch(s, w, "ear", "in", off=0.10, near=1.0)
         self.add("hr", (6 if s == "L" else -6) * w)
 
     def _sweep(self, a, b, s, tg, p):
